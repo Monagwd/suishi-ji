@@ -1,6 +1,16 @@
 # 岁时记
 
+![岁时记](docs/cover.jpg)
+
 一本能贴贴纸的手账日历：二十四节气、传统节日、农历、生日和纪念日，每天一页可以写字、贴照片、贴贴纸和胶带。
+
+**👉 直接打开用：<https://monagwd.github.io/suishi-ji/>**（手机上打开体验最好）
+
+| 节气与快到的日子 | 月历 | 一天一页 | 贴纸 |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/month-top.jpg" width="200"> | <img src="docs/calendar.jpg" width="200"> | <img src="docs/journal.jpg" width="200"> | <img src="docs/stickers.jpg" width="200"> |
+
+<sub>截图里的日记、生日和纪念日都是示例数据。</sub>
 
 - **纯前端**：一个 `index.html`，不需要服务器、不需要账号。直接双击打开，或放到任何静态托管上（GitHub Pages 就行）。
 - **数据只在你的浏览器里**：文字和设置存在 localStorage，照片存在 IndexedDB（会缩到 1600px 以内）。换浏览器、清除网站数据就没了，请自己留意备份。
