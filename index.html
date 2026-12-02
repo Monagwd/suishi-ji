@@ -1,0 +1,1761 @@
+<!doctype html>
+<!-- 岁时记 · Copyright Monagwd (https://github.com/Monagwd) · PolyForm Noncommercial License 1.0.0 · 代码与贴纸均不可商用 / No commercial use -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>岁时记</title>
+<meta name="description" content="节气、节日、农历和我们的日子：一本能贴贴纸的手账日历">
+<link rel="icon" href="stickers/cookie.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&display=swap">
+<style>
+:root{
+  --type-1:#3d4a5c;--type-2:#56637a;--type-3:#7b8698;--type-4:#9aa3b2;
+  --blue:#a9c0da;--blue-2:#c9d7e8;--blue-3:#e3ebf4;--blue-ink:#5d7898;--blush:#e3b2bc;--blush-2:#f1d3d9;
+  --ivory:#fdfaf5;--ivory-2:#f6f0e6;--rule:#dbe3ee;
+  --zh:'Noto Serif SC','Songti SC','SimSun',serif;color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:#dbe5f0;color:var(--type-2);font-family:var(--zh);font-weight:400;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit;font-weight:400}
+button{cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--blue-ink);outline-offset:2px}
+#page{min-height:100vh;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='96'%3E%3Cg fill='%23fbf6ee' fill-opacity='.55'%3E%3Cellipse cx='36' cy='40' rx='3' ry='6'/%3E%3Cellipse cx='36' cy='56' rx='3' ry='6'/%3E%3Cellipse cx='28' cy='48' rx='6' ry='3'/%3E%3Cellipse cx='44' cy='48' rx='6' ry='3'/%3E%3C/g%3E%3Ccircle cx='36' cy='48' r='2.4' fill='%23efc7cf'/%3E%3C/svg%3E") 0 0/72px 96px,
+    repeating-linear-gradient(90deg,#dce6f1 0 10px,#d5e0ec 10px 11px,#d3dfeb 11px 36px,#d7e2ee 36px 72px);}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 96px) max(16px,env(safe-area-inset-left,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}
+.back{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid #fff;background:#fefcf9d9;font-size:12px;color:var(--type-2);box-shadow:0 2px 8px #3d4a5c12}
+.head{text-align:center;margin-top:-34px;pointer-events:none}
+.head h1{margin:0;font-style:italic;font-weight:400;font-size:32px;letter-spacing:.06em;color:var(--type-1);text-shadow:0 0 10px #fbf6ee}
+.head p{margin:4px 0 0;font-size:12px;color:var(--type-3);letter-spacing:.08em;text-shadow:0 0 6px #fbf6ee}
+.sheet-bg{position:fixed;inset:0;z-index:40;background:#3d4a5c40;opacity:0;transition:opacity .25s}
+.sheet-bg.show{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:560px;margin:0 auto;max-height:82vh;overflow:auto;
+  padding:18px max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(18px,env(safe-area-inset-left,0px));
+  border-radius:22px 22px 0 0;background:var(--ivory);box-shadow:0 -12px 30px -16px #3d4a5c88;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.show{transform:none}
+.sheet h3{margin:0 0 12px;font-weight:400;font-size:15px;color:var(--type-1);letter-spacing:.08em;text-align:center}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--blue-2);margin:-6px auto 12px}
+.sheet .acts{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.btn{height:40px;padding:0 20px;border-radius:20px;font-size:13px;letter-spacing:.08em;color:var(--type-1);background:linear-gradient(180deg,#fff,#e8eff7);box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 6px #a9c4df55,0 8px 16px -10px #5d7898aa}
+.btn.ghost{background:none;box-shadow:none;color:var(--type-3)}
+.field{display:block;width:100%;border:1px solid var(--blue-3);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px;color:var(--type-1);outline:none;resize:none}
+.field:focus{border-color:var(--blue)}
+.field-l{display:block;margin:12px 0 6px;font-size:12px;color:var(--type-3)}
+.sw{flex:none;width:44px;height:26px;border-radius:13px;background:#d6dee8;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #3d4a5c33;transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--blue)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);z-index:50;transform:translate(-50%,20px);opacity:0;transition:.35s;padding:10px 18px;border-radius:20px;background:#fdfaf5f2;font-size:13px;color:var(--type-1);box-shadow:0 10px 24px -12px #3d4a5c88;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.ss-sub{margin:-4px 0 12px;text-align:center;font-size:12px;color:var(--type-3);letter-spacing:.06em}
+.ss-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}
+.ss-tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;background:var(--blue-3);color:var(--blue-ink)}
+.ss-tag.k-fest{background:#fff;box-shadow:inset 0 0 0 1px var(--blue-2)}
+.ss-tag.k-birthday,.ss-tag.k-anniversary,.ss-tag.k-custom,.ss-tag.k-us,.ss-tag.k-love{background:#f8e4e8;color:#a35d6e}
+.ss-list{list-style:none;margin:0;padding:0}
+.ss-list li{display:flex;align-items:baseline;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--rule);font-size:13px;line-height:1.6;color:var(--type-1)}
+.ss-list li b{flex:none;min-width:40px;font-weight:400;font-size:12px;color:var(--blue-ink)}
+.ss-list li small{margin-left:auto;flex:none;font-size:11px;color:var(--type-4)}
+.ss-del{margin-left:auto;font-size:12px;color:var(--type-4)}
+.ss-empty{margin:4px 0 0;text-align:center;font-size:12px;color:var(--type-4)}
+.ss-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ss-row>*{min-width:0}
+.ss-row span{font-size:11px;color:var(--type-4);flex:none}
+.ss-row .field{flex:1}
+.ss-seg{display:flex;gap:4px;padding:3px;border-radius:14px;background:var(--blue-3);flex:none}
+.ss-seg button{padding:6px 10px;border-radius:11px;font-size:12px;color:var(--type-3)}
+.ss-seg button.on{background:#fff;color:var(--type-1);box-shadow:0 1px 4px #5d789833}
+[data-title]{margin-top:8px}
+.field{min-width:0;max-width:100%;min-height:44px;-webkit-appearance:none;appearance:none}
+.lead{margin:18px 0 0;text-align:center;font-size:12px;line-height:1.8;color:var(--type-3)}
+.lead b{font-weight:400;color:var(--type-1)}
+.lead em{font-style:normal;color:#a35d6e}
+.links{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.links button{height:36px;padding:0 16px;border-radius:18px;font-size:12px;color:var(--type-1);background:#fdfaf5e6;box-shadow:inset 0 0 0 1px #fff,0 6px 14px -10px #5d7898aa}
+.mhead{display:flex;align-items:center;justify-content:space-between}
+.mnav{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--blue-ink);font-size:15px;box-shadow:inset 0 0 0 1px var(--blue-2)}
+.mtitle{text-align:center;line-height:1.2}
+.mtitle b{display:block;font-weight:400;font-size:18px;letter-spacing:.24em;text-indent:.24em;color:var(--type-1)}
+.mtitle small{font-size:11px;letter-spacing:.16em;color:var(--type-4)}
+.g-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:12px}
+.g-wk{text-align:center;font-size:10px;color:var(--type-4);padding-bottom:6px}
+.g-wk.we{color:#d98f9e}
+.g-day{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 6px;border-radius:10px;min-width:0}
+.g-day b{font-weight:400;font-size:14px;color:var(--type-1);line-height:1.3}
+.g-day small{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:clip;font-size:9.5px;color:var(--type-4)}
+.g-day.k-term small,.g-day.k-fest small{color:var(--blue-ink)}
+.g-day.k-birthday,.g-day.k-anniversary,.g-day.k-us,.g-day.k-custom{background:#fbeaee}
+.g-day.k-birthday small,.g-day.k-anniversary small,.g-day.k-us small,.g-day.k-custom small{color:#a35d6e}
+.g-day.t{box-shadow:inset 0 0 0 1px var(--blue-ink);background:#fff}
+.g-day.has::after{content:"";position:absolute;top:5px;right:6px;width:4px;height:4px;border-radius:50%;background:var(--blush)}
+.foot{margin:18px 0 0;text-align:center;font-size:11px;color:var(--type-4);letter-spacing:.06em}
+.hw{font-family:'Long Cang','Ma Shan Zheng',var(--zh)}
+.book{position:relative;margin:26px 22px 0 6px}
+.sheet2{position:relative;padding:26px 14px 20px 30px;border-radius:6px 14px 14px 6px;min-height:560px;
+  background:radial-gradient(circle,#c9d7e8 .9px,#0000 1.2px) 0 0/14px 14px,linear-gradient(#fffdf9,#fbf7ef);
+  box-shadow:0 1px 0 #fff inset,0 2px 0 #f1ece2,0 4px 0 #ebe5d9,0 20px 30px -20px #3d4a5caa}
+.holes{position:absolute;left:8px;top:22px;bottom:22px;display:flex;flex-direction:column;justify-content:space-between}
+.holes i{width:11px;height:11px;border-radius:50%;background:#d7e2ee;box-shadow:inset 0 2px 2px #5d789855}
+.tape{position:absolute;height:22px;opacity:.92;box-shadow:0 1px 2px #3d4a5c22}
+.tape.blue{width:96px;left:44%;top:-11px;transform:rotate(-4deg);background:repeating-linear-gradient(90deg,#c9d7e8cc 0 6px,#e3ebf4cc 6px 12px),repeating-linear-gradient(0deg,#a9c0da55 0 6px,#0000 6px 12px)}
+.tape.pink{width:62px;left:-14px;bottom:46px;transform:rotate(-38deg);background:repeating-linear-gradient(135deg,#f6d9dfdd 0 5px,#fdf3f5dd 5px 10px)}
+.tape.mini{width:54px;left:-10px;top:-8px;transform:rotate(-12deg);height:18px;background:repeating-linear-gradient(90deg,#f1d3d9cc 0 4px,#fbe9ecd0 4px 8px)}
+.tabs{position:absolute;right:-22px;top:40px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.tabs button{width:24px;padding:10px 0;border-radius:0 8px 8px 0;writing-mode:vertical-rl;font-size:11px;letter-spacing:.2em;color:var(--type-2);box-shadow:2px 2px 4px -2px #3d4a5c55}
+.tabs button:nth-child(1){background:#dfe8f2}.tabs button:nth-child(2){background:#f6dfe4}.tabs button:nth-child(3){background:#eef3f9}
+.tabs button.on{width:28px;color:var(--type-1)}
+.mh{display:flex;align-items:flex-end;gap:10px}
+.mh .big{font-size:54px;line-height:.9;color:var(--blue-ink)}
+.mh .sub{padding-bottom:6px;line-height:1.3}
+.mh .sub b{display:block;font-weight:400;font-size:22px;color:var(--type-1)}
+.mh .sub small{font-size:11px;color:var(--type-4);letter-spacing:.12em}
+.mh .nav{display:flex;gap:6px;padding:0 0 8px 4px}
+.mh .nav button{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--blue-ink);box-shadow:inset 0 0 0 1px var(--blue-2)}
+.stamp{position:absolute;right:12px;top:14px;width:58px;height:58px;border-radius:50%;border:1.5px solid #8ea8c8;color:#7f9bbd;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);opacity:.8;
+  box-shadow:inset 0 0 0 3px #fffdf9,inset 0 0 0 4px #a9c0da88}
+.stamp b{font-weight:400;font-size:17px;line-height:1.1}
+.stamp small{font-size:8.5px;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:16px;border-top:1px solid #a9c0da;border-left:1px dashed #c9d7e8}
+.grid .wk{padding:4px 0;text-align:center;font-size:10px;color:var(--type-3);border-right:1px dashed #c9d7e8;border-bottom:1px solid #a9c0da}
+.grid .wk.we{color:#d98f9e}
+.cell{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-width:0;height:64px;padding:3px 0 0 4px;text-align:left;border-right:1px dashed #c9d7e8;border-bottom:1px dashed #c9d7e8;overflow:hidden}
+.cell b{display:block;font-weight:400;font-size:12px;color:var(--type-1);line-height:1.2}
+.cell small{display:block;font-size:8.5px;color:var(--type-4);white-space:nowrap}
+.cell .w{position:absolute;left:3px;right:2px;bottom:3px;font-size:11px;line-height:1.05;color:#7b8da6;white-space:nowrap;overflow:hidden}
+.cell.blank{background:#0000}
+.cell .stk~.w{right:24px}
+.cell .stk{position:absolute;right:2px;bottom:3px;width:21px;height:21px;filter:drop-shadow(0 1px 1.5px #3d4a5c33)}
+.cell .stk svg{width:100%;height:100%;display:block}
+.cell.t b{color:#a35d6e}
+.cell.t::before{content:"";position:absolute;left:-2px;top:0;width:24px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 20'%3E%3Cpath d='M19 4C15 1 6 1 3 6s1 11 9 11 11-4 9-9c-1-3-5-5-9-5' fill='none' stroke='%23e3a0ae' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+.cell.later b{color:var(--type-3)}
+.cell:active{background:#e3ebf455}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-top:18px}
+.two>*{min-width:0}
+.lst h4,.card h4{margin:0 0 6px;font-weight:400;font-size:20px;color:var(--blue-ink)}
+.lst ul{list-style:none;margin:0;padding:0}
+.lst li{display:flex;gap:6px;align-items:baseline;padding:3px 0;font-size:12px;line-height:1.5;color:var(--type-1);border-bottom:1px solid #e3ebf4}
+.lst li i{flex:none;width:7px;height:7px;border-radius:2px;border:1px solid #a9c0da;transform:translateY(-1px)}
+.lst li i.p{border-color:#e3a0ae;background:#fbeaee}
+.lst li span{flex:none;font-size:11px;color:var(--type-4)}
+.card{position:relative;padding:14px 12px 12px;background:#fff;transform:rotate(2deg);box-shadow:0 6px 14px -8px #3d4a5c77}
+.card .l{font-size:12px;line-height:1.7;color:var(--type-2)}
+.card .hwn{margin-top:4px;font-size:17px;line-height:1.25;color:#a35d6e}
+.wkp{margin-top:20px}
+.wkp h4{margin:0 0 4px;font-weight:400;font-size:20px;color:var(--blue-ink)}
+.wrow{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:4px 2px;border-bottom:1px solid #e3ebf4;text-align:left}
+.wrow .d{flex:none;width:76px;white-space:nowrap;font-size:11px;color:var(--type-3);line-height:1.3}
+.wrow .d b{display:block;font-weight:400;font-size:14px;color:var(--type-1)}
+.wrow.t .d b{color:#a35d6e}
+.wrow .n{flex:1;min-width:0;font-size:17px;line-height:1.2;color:#6f86a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrow .n .tg{font-family:var(--zh);font-size:11px;padding:1px 7px;border-radius:9px;background:var(--blue-3);color:var(--blue-ink);margin-right:4px}
+.wrow .n .tg.p{background:#fbeaee;color:#a35d6e}
+.wrow .n em{font-style:normal;color:var(--type-4);font-family:var(--zh);font-size:11px}
+[data-view]{display:none}[data-view].on{display:block}
+.pick3{display:flex;justify-content:center;margin-top:16px}
+.deck{position:relative;margin-top:12px}
+.srow{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:6px;padding-left:20px}
+.srow .ssn{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:12px;color:var(--type-4);writing-mode:vertical-rl}
+.it{position:relative;min-width:0;display:block;transition:transform .3s}
+.it b{display:block;font-weight:400;font-size:13px;color:var(--type-1);letter-spacing:.04em}
+.it small{display:block;font-size:9px;color:var(--type-4)}
+.it .pk{position:absolute;width:7px;height:7px;border-radius:50%;background:#e3a0ae;box-shadow:0 0 0 1.5px #fff}
+.it .mo{display:block;width:18px;height:18px;margin:0 auto 2px;color:#8ea8c8}
+.it .mo svg{width:100%;height:100%;display:block}
+.it.past b{color:var(--type-4)}
+.v-stamp{padding:12px 10px 14px;border-radius:6px;background:#fdfaf5;box-shadow:inset 0 0 0 1px #fff,0 12px 22px -18px #3d4a5caa}
+.v-stamp .it{padding:3px;background:#fff;border:3px dotted #fdfaf5;background-clip:padding-box;box-shadow:0 1px 2px #3d4a5c22}
+.v-stamp .it .in{display:block;padding:6px 0 5px;border:1px solid #c9d7e8;text-align:center;background:linear-gradient(180deg,#fff,#eef3f9)}
+.v-stamp .it .pk{right:5px;top:5px}
+.v-stamp .it.on{transform:rotate(-5deg) scale(1.08);z-index:2;box-shadow:0 8px 14px -6px #3d4a5c77}
+.v-stamp .it.on .in{background:linear-gradient(180deg,#f4f8fc,#dfe8f2);border-color:#8ea8c8}
+.v-stamp .it.on::after{content:"";position:absolute;right:-10px;top:-10px;width:30px;height:30px;border-radius:50%;border:1.2px solid #8ea8c8aa;
+  background:repeating-linear-gradient(0deg,#0000 0 5px,#8ea8c855 5px 6px);-webkit-mask:radial-gradient(circle,#000 60%,#0000 61%);mask:radial-gradient(circle,#000 60%,#0000 61%)}
+.v-sticker{padding:12px 10px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px #e3ebf4,0 12px 22px -18px #3d4a5caa;
+  background-image:linear-gradient(#e3ebf455 1px,#0000 1px),linear-gradient(90deg,#e3ebf455 1px,#0000 1px);background-size:12px 12px}
+.v-sticker .it{padding:7px 0 6px;border-radius:14px;text-align:center;border:3px solid #fff;box-shadow:0 1px 3px #3d4a5c33}
+.v-sticker .s0 .it{background:#fbe8ec}.v-sticker .s1 .it{background:#e3ebf4}.v-sticker .s2 .it{background:#f6f0e6}.v-sticker .s3 .it{background:#eef3f9}
+.v-sticker .it:nth-child(odd){transform:rotate(-2deg)}.v-sticker .it:nth-child(even){transform:rotate(1.5deg)}
+.v-sticker .it .pk{left:4px;top:4px}
+.v-sticker .it.on{transform:rotate(-6deg) translateY(-3px) scale(1.06);z-index:2;box-shadow:0 10px 14px -6px #3d4a5c66;border-color:#fff;outline:1.5px solid #8ea8c8;outline-offset:1px}
+.v-sticker .it.on::after{content:"";position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:0 0 12px 0;
+  background:linear-gradient(135deg,#0000 50%,#fff 50%,#e9eef5);box-shadow:-2px -2px 3px #3d4a5c22}
+.v-ring{position:relative;width:min(330px,100%);aspect-ratio:1;margin:0 auto}
+.v-ring::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid #a9c0da}
+.v-ring::after{content:"";position:absolute;inset:16%;border-radius:50%;border:1px dashed #dbe3ee}
+.v-ring .it{position:absolute;width:44px;margin:-11px 0 0 -22px;text-align:center}
+.v-ring .it .pl{display:block;width:16px;height:16px;margin:0 auto 3px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e3ebf4 55%,#a9c0da);box-shadow:0 1px 3px #5d789855}
+.v-ring .it b{font-size:11px}.v-ring .it small{display:none}
+.v-ring .it .pk{left:50%;top:-6px;margin-left:-3.5px}
+.v-ring .it.on .pl{transform:scale(1.45);background:radial-gradient(circle at 35% 30%,#fff,#f6d9df 55%,#e3a0ae)}
+.v-ring .it.on b{color:#a35d6e}
+.v-ring .mid{position:absolute;inset:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.v-ring .mid b{font-weight:400;font-size:26px;color:var(--blue-ink);letter-spacing:.1em}
+.v-ring .mid small{font-size:11px;color:var(--type-3)}
+.v-ring .ssn2{position:absolute;font-size:12px;color:var(--type-4)}
+.tray{margin-top:16px;padding:14px 16px;border-radius:14px;background:linear-gradient(180deg,#fff,#f1f5fa 45%,#e3ebf4);box-shadow:inset 0 0 0 1px #fff,inset 0 -6px 12px #a9c0da33,0 12px 22px -18px #3d4a5caa}
+.tray h4{margin:0;font-weight:400;font-size:15px;color:var(--blue-ink);letter-spacing:.08em}
+.tray h4 small{margin-left:8px;font-size:11px;color:var(--type-3)}
+.tray p{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--type-2)}
+.chips{display:flex;gap:4px;overflow-x:auto;margin:10px -4px 0;padding:0 4px 4px;scrollbar-width:none}
+.chip{flex:none;width:38px;padding:6px 0;border-radius:9px;text-align:center;background:#fff;box-shadow:inset 0 0 0 1px #c9d7e8}
+.chip b{display:block;font-weight:400;font-size:13px;color:var(--type-1)}
+.chip small{display:block;font-size:9px;color:var(--type-4);white-space:nowrap;overflow:hidden}
+.chip.sp small{color:var(--blue-ink)}
+.chip.pink{background:#fbeaee;box-shadow:inset 0 0 0 1px #f1d3d9}
+.chip.pink small{color:#a35d6e}
+.chip.t{box-shadow:inset 0 0 0 1.5px var(--blue-ink)}
+.cell.in::after{content:"";position:absolute;left:0;right:0;top:9px;height:8px;background:#c9d7e8b0;z-index:0}
+.cell.in.in0::after{left:3px;border-radius:5px 0 0 5px}.cell.in.in1::after{right:3px;border-radius:0 5px 5px 0}
+.cell b,.cell small{position:relative;z-index:1}
+.book{margin-top:28px}
+.tline{margin:6px 0 0;font-size:12px;line-height:1.7;color:var(--type-3)}
+.tline b{font-weight:400;color:var(--blue-ink)}
+.ss-list li .tx{flex:1;min-width:0;word-break:break-word}
+.ss-list li small{margin-left:0}
+.ss-list li .ss-del{margin-left:6px}
+.ss-list .ph{display:block;max-width:100%;max-height:220px;margin-top:6px;border-radius:8px;border:3px solid #fff;box-shadow:0 2px 6px #3d4a5c22}
+.sticks button{min-width:34px;font-size:14px}
+.phbtn{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:17px;font-size:12px;color:var(--type-1);background:var(--blue-3);cursor:pointer}
+.deck:empty{min-height:20px}
+.tline i{display:inline-block;width:16px;height:6px;margin:0 4px 0 6px;border-radius:3px;background:#c9d7e8;vertical-align:1px}
+.tabs button:nth-child(4){background:#fdfaf5}
+.sheet2.p-grid{background:linear-gradient(#dbe3ee 1px,#0000 1px) 0 0/14px 14px,linear-gradient(90deg,#dbe3ee 1px,#0000 1px) 0 0/14px 14px,linear-gradient(#fffdf9,#fbf7ef)}
+.sheet2.p-line{background:linear-gradient(90deg,#0000 22px,#f1c1ca 22px 23px,#0000 23px),repeating-linear-gradient(#0000 0 23px,#c9d7e8 23px 24px),linear-gradient(#fffdf9,#fbf7ef)}
+.sheet2.p-mist{background:linear-gradient(#ffffffaa 1px,#0000 1px) 0 0/16px 16px,linear-gradient(90deg,#ffffffaa 1px,#0000 1px) 0 0/16px 16px,linear-gradient(#edf2f8,#e2eaf4)}
+.sheet2.p-washi{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='none' stroke='%23c9d7e8' stroke-width='.6' stroke-opacity='.7'%3E%3Cpath d='M10 20q20 8 34 2t30 6M90 50q14-10 30-4t28-6M20 90q16 6 26-2t24 4M100 120q18 8 30 0t24 6M40 140q12-8 26-2M120 10q10 8 24 2M60 60q6 12 18 10'/%3E%3C/g%3E%3Cg fill='%23f1d3d9' fill-opacity='.45'%3E%3Ccircle cx='70' cy='30' r='1.6'/%3E%3Ccircle cx='140' cy='90' r='1.2'/%3E%3Ccircle cx='30' cy='120' r='1.4'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#fdfbf7,#f8f4ec)}
+.sheet2.p-air{background:linear-gradient(#fffdf9,#fbf8f2);border:7px solid;border-image:repeating-linear-gradient(135deg,#a9c0da 0 7px,#fff 7px 12px,#f1c1ca 12px 19px,#fff 19px 24px) 7}
+.sheet2.p-air .holes{left:2px}
+.v-stamp{background:#e8eef5;box-shadow:inset 0 2px 6px #5d789833}
+.v-stamp .it{border-color:#e8eef5}
+.srow{padding-left:0}
+.v-stamp .it .mo{width:24px;height:24px;color:#6f8db3}
+.row-h{margin:14px 0 8px;font-size:12px;letter-spacing:.12em;color:var(--type-3)}
+.minis{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.mini{flex:none;width:84px;padding:9px 6px;border-radius:8px;text-align:center;background:linear-gradient(160deg,#fff,#f4f7fb);box-shadow:inset 0 0 0 1px #fff,inset 0 -2px 4px #a9c0da55}
+.mini.pink{background:linear-gradient(160deg,#fff,#f9e6ea)}
+.mini small{display:block;font-size:10px;color:var(--type-4)}
+.mini b{display:block;margin:3px 0;font-weight:400;font-size:14px;color:var(--type-1);white-space:nowrap;overflow:hidden}
+.mini span{font-size:11px;color:var(--blue-ink)}
+.mini.pink span{color:#a35d6e}
+.sheet2 .grid,.sheet2 #week{background:#fffdf9eb}
+.sheet2 .lst{padding:6px 8px;margin:-6px -8px;border-radius:6px;background:#fffdf9eb}
+.sheet2 .tline{width:fit-content;max-width:100%;padding:0 6px;margin-left:-6px;border-radius:4px;background:#fffdf9e0}
+.sheet2.p-line{background:linear-gradient(90deg,#0000 22px,#f1c1ca 22px 23px,#0000 23px),repeating-linear-gradient(#0000 0 23px,#dfe7f1 23px 24px),linear-gradient(#fffdf9,#fbf7ef)}
+.tabs button:nth-child(5){background:#f6dfe4}
+.tabs button#deco.on{width:28px;color:var(--type-1);background:#f1c1ca}
+.mdeco{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sheet2.wk .mdeco{display:none}
+.mdeco .pc{pointer-events:none}
+.sheet2.decoing .mdeco,.sheet2.decoing .mdeco .pc{pointer-events:auto}
+.sheet2.decoing{outline:2px dashed #a9c0da;outline-offset:5px}
+.pc{position:absolute;transform:rotate(var(--r)) scale(var(--s));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.pc.lift{z-index:20;filter:drop-shadow(0 10px 12px #3d4a5c44);cursor:grabbing}
+.pc.sel{outline:1.5px dashed #8ea8c8;outline-offset:5px}
+.hd{position:absolute;z-index:25;width:36px;height:36px;margin:-18px 0 0 -18px;pointer-events:auto;touch-action:none;cursor:grab}
+.hd::after{content:'';position:absolute;inset:10px;border-radius:50%;background:#fff;border:2px solid #8ea8c8;box-shadow:0 1px 4px #3d4a5c40}
+.pc-stk{width:46px;height:46px;filter:drop-shadow(0 1px 1.5px #3d4a5c33)}
+.pc-stk svg{display:block;width:100%;height:100%;pointer-events:none}
+.pc-tape{height:22px;opacity:.95;clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+.pc-tape.sel{outline:none;filter:drop-shadow(0 0 1.5px #5d7898)}
+.jr{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--ivory);transform:translateY(16px);opacity:0;transition:transform .28s,opacity .28s}
+.jr.show{transform:none;opacity:1}
+.jr-top{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));font-size:11px;color:var(--type-4)}
+.jr-top span{margin-left:auto;text-align:right}
+.jr-back{flex:none;height:34px;padding:0 14px;border-radius:17px;background:#fff;color:var(--blue-ink);font-size:13px;box-shadow:inset 0 0 0 1px var(--blue-2)}
+.jr-scroll{flex:1;min-height:0;overflow-y:auto;padding:4px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.jr-saved{margin-left:auto;font-size:11px;color:var(--type-4)}
+.sheet2.jpage{min-height:560px;height:auto;padding:0;max-width:560px;margin:0 auto}
+.jflow{position:relative;padding:22px 16px 28px 36px}
+.jbox{position:absolute;left:30px;right:10px;top:18px;bottom:18px;z-index:3;pointer-events:none}
+.jbox .pc{pointer-events:auto}
+.jh{display:flex;align-items:center;gap:10px}
+.jst{flex:none;width:60px;height:60px;padding:0;background:none;filter:drop-shadow(0 2px 2px #3d4a5c2a);transform:rotate(-6deg)}
+.jst svg{display:block;width:100%;height:100%}
+.jst.empty{border-radius:50%;border:1.5px dashed #a9c0da;filter:none;transform:none;color:#8ea8c8;font-size:13px}
+.jd{flex:none;font-family:'Noto Serif SC',serif;font-weight:400;font-size:56px;line-height:1;color:var(--blue-ink);letter-spacing:-.02em}
+.jm{min-width:0;display:flex;flex-direction:column;gap:3px}
+.jm i{font-style:normal;font-size:15px;color:var(--type-1)}
+.jm small{font-size:11.5px;line-height:1.45;color:var(--type-3)}
+.jtags{justify-content:flex-start;margin:12px 0 0}
+.jbody{position:relative;margin-top:18px}
+.jph{position:relative;display:block;margin:0;padding:8px 8px 6px;background:#fff;box-shadow:0 8px 18px -10px #3d4a5c88;cursor:pointer}
+.jph::before{content:"";position:absolute;left:50%;top:-10px;width:62px;height:20px;transform:translateX(-50%) rotate(-4deg);background:repeating-linear-gradient(90deg,#c9d7e8d0 0 6px,#e3ebf4d0 6px 12px);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%,3% 50%)}
+.jph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--blue-3)}
+.jph figcaption{min-height:22px;padding-top:5px;font-size:17px;line-height:1.2;text-align:center;color:var(--type-2);word-break:break-word}
+.jph.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:150px;background:#ffffffb0;border:1.5px dashed #b9cbe0;box-shadow:none;font-size:13px;color:var(--type-3)}
+.jph.empty::before{display:none}
+.jph.empty span{font-size:22px;line-height:1;color:#8ea8c8}
+.jtxw{position:relative;margin-top:18px}
+.jtx{display:block;width:100%;min-height:120px;padding:2px 4px;border:0;outline:0;resize:none;overflow:hidden;background:repeating-linear-gradient(#0000 0 calc(1.6em - 1px),#dfe7f1 calc(1.6em - 1px) 1.6em);background-attachment:local;font-family:var(--jf,'Long Cang',cursive);font-size:var(--js,20px);line-height:1.6;color:var(--type-1);caret-color:#8ea8c8}
+.jtx::placeholder{color:#b3c1d3}
+.jcount{position:absolute;right:4px;bottom:-16px;font-size:10px;color:var(--type-4)}
+.t-top .jph{width:84%;margin:0 auto;transform:rotate(-1.5deg)}
+.t-grid .jph{width:66%;transform:rotate(-4deg)}
+.jdeco{position:absolute;right:4%;top:22%;width:64px;height:64px;transform:rotate(12deg);filter:drop-shadow(0 2px 2px #3d4a5c2a)}
+.jdeco svg,.jrow svg{display:block;width:100%;height:100%}
+.t-grid .jtxw{padding:12px 12px 34px;border-radius:10px;background:linear-gradient(#dbe3ee 1px,#0000 1px) 0 0/14px 14px,linear-gradient(90deg,#dbe3ee 1px,#0000 1px) 0 0/14px 14px,#fffdf9;box-shadow:inset 0 0 0 1px #c9d7e8,0 4px 10px -8px #3d4a5c66}
+.t-grid .jtx{background:none}
+.jrow{position:absolute;right:10px;bottom:6px;display:flex;gap:2px}
+.jrow svg{width:24px;height:24px}
+.t-grid .jcount{bottom:10px;left:14px;right:auto}
+.t-side .jbody{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:start}
+.t-side .jph{transform:rotate(-3deg);margin-top:6px}
+.t-side .jph.empty{height:130px}
+.t-side .jtxw{margin-top:0;min-width:0}
+.t-line .jbody{display:flex;flex-direction:column}
+.t-line .jtxw{order:1;margin-top:0;padding-left:16px;background:linear-gradient(90deg,#0000 6px,#f1c1ca 6px 7px,#0000 7px)}
+.t-line .jtx{min-height:200px}
+.t-line .jph{order:2;align-self:flex-end;width:56%;margin-top:22px;transform:rotate(3deg)}
+.t-line .jph.empty{height:110px}
+.jmore{display:flex;flex-direction:column;gap:9px;margin-top:26px}
+.jplan,.jslip{position:relative;display:flex;align-items:baseline;gap:9px;width:100%;padding:9px 12px;text-align:left;background:#fff;box-shadow:0 4px 10px -7px #3d4a5c66}
+.jplan{border-left:3px solid #a9c0da}
+.jplan b{flex:none;font-weight:400;font-size:12px;color:var(--blue-ink)}
+.jplan span{flex:1;min-width:0;font-size:14px;color:var(--type-1);word-break:break-word}
+.jslip:nth-child(odd){transform:rotate(-.8deg)}.jslip:nth-child(even){transform:rotate(.8deg)}
+.jslip.his{background:#eef3f9}
+.jslip i{flex:none;font-style:normal;font-size:14px}
+.jslip span{flex:1;min-width:0;font-size:18px;line-height:1.3;color:var(--type-1);word-break:break-word}
+.jslip.his span{color:#4e6a8c}
+@keyframes jdots{0%{content:''}25%{content:'·'}50%{content:'··'}75%{content:'···'}}
+.jerr{margin:8px 0 0;font-size:12px;color:#c0708a;text-align:center}
+.jplan small,.jslip small{flex:none;font-size:10px;color:var(--type-4)}
+.drawer button.on{box-shadow:inset 0 0 0 1.5px #8ea8c8;background:var(--blue-3)}
+.dday{align-items:center}
+.dday small,.dtpl small{flex:none;font-size:11px;color:var(--type-3)}
+.dday small{writing-mode:vertical-rl;letter-spacing:.1em}
+.drawer.dtpl button{width:76px;height:auto;padding:7px 4px 5px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.th{position:relative;display:block;width:44px;height:58px;border-radius:3px;background:#fffdf9;box-shadow:0 0 0 1px #c9d7e8}
+.th b,.th em,.th s{position:absolute;display:block}
+.th b{background:#c9d7e8;border:2px solid #fff;box-shadow:0 1px 2px #3d4a5c44}
+.th em{background:repeating-linear-gradient(#0000 0 4px,#c9d7e8 4px 5px)}
+.th s{width:9px;height:9px;border-radius:50%;background:#f1c1ca}
+.th-top b{left:8px;right:8px;top:6px;height:20px}.th-top em{left:6px;right:6px;top:32px;bottom:5px}.th-top s{display:none}
+.th-grid b{left:5px;top:6px;width:24px;height:17px;transform:rotate(-6deg)}.th-grid s{right:5px;top:10px}.th-grid em{left:5px;right:5px;top:29px;bottom:5px;border-radius:2px;background:linear-gradient(#c9d7e8 .5px,#0000 .5px) 0 0/4px 4px,linear-gradient(90deg,#c9d7e8 .5px,#0000 .5px) 0 0/4px 4px;box-shadow:0 0 0 .5px #a9c0da}
+.th-side b{left:4px;top:8px;width:16px;height:20px;transform:rotate(-4deg)}.th-side em{left:23px;right:4px;top:8px;bottom:8px}.th-side s{display:none}
+.th-line b{right:5px;bottom:5px;width:18px;height:14px;transform:rotate(5deg)}.th-line em{left:5px;right:5px;top:6px;bottom:24px;border-left:1px solid #f1c1ca}.th-line s{display:none}
+.drawer.dfont{flex-direction:column;gap:8px;overflow:visible}
+.dfont .fs{display:flex;gap:6px}
+.drawer.dfont .fs button{flex:1;width:auto;height:34px;padding:0;font-size:13px;color:var(--type-2)}
+.dfont .ff{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.dfont .fl{font-size:11px;letter-spacing:.12em;color:var(--type-4)}
+.dfont .fl.his{color:#7f97b4}
+.drawer.dfont .ff button{width:auto;height:40px;padding:0 8px;font-size:16px;color:var(--type-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .cell{height:86px}
+.cell.has .stk{display:none}
+.cell .big{position:absolute;left:50%;top:21px;z-index:1;width:30px;height:30px;transform:translateX(-50%) rotate(-5deg);filter:drop-shadow(0 1px 1.5px #3d4a5c33)}
+.cell .big svg{display:block;width:100%;height:100%}
+.cell .hl{position:absolute;left:2px;right:2px;bottom:3px;z-index:1;font-size:11.5px;line-height:1.1;text-align:center;color:#5d7898;word-break:break-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sliders{display:flex;flex-direction:column;gap:4px;padding:0 4px 8px}
+.sl{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--type-3)}
+.sl span{flex:none;width:30px}
+.sl input{flex:1;min-width:0;height:28px;accent-color:#8ea8c8}
+.jtt{display:block;width:100%;margin:14px 0 0;padding:2px 2px 6px;border:0;border-bottom:1.5px dashed #c9d7e8;border-radius:0;outline:0;background:transparent;font-family:var(--jf,'Long Cang',cursive);font-size:calc(var(--js,20px) + 4px);line-height:1.3;color:var(--blue-ink)}
+.jtt::placeholder{font-family:'Noto Serif SC',serif;font-size:13px;color:#b3c1d3}
+.jtt:focus{border-bottom-color:#8ea8c8}
+.t-stamp .jph{width:70%;padding:8px;margin-left:4%;transform:rotate(-2deg);background:radial-gradient(circle,#fdfaf5 3px,#0000 3.5px) -6px -6px/12px 12px,#fff;box-shadow:0 6px 14px -9px #3d4a5c88}
+.t-stamp .jph::before{display:none}
+.t-stamp .jph figcaption{position:absolute;left:0;right:0;top:100%;padding-top:8px}
+.jpm{position:absolute;right:3%;top:14%;width:74px;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid #8ea8c8b0;box-shadow:inset 0 0 0 4px #fdfaf500,inset 0 0 0 5px #8ea8c870;color:#6f8db3;transform:rotate(-14deg);pointer-events:none}
+.jpm b{font-family:'Noto Serif SC',serif;font-weight:400;font-size:17px;line-height:1.1}
+.jpm small{font-size:10px;letter-spacing:.2em}
+.t-stamp .jtxw{margin-top:46px;padding:12px;background:#fffdf9;border:6px solid;border-image:repeating-linear-gradient(135deg,#a9c0da 0 7px,#fff 7px 12px,#f1c1ca 12px 19px,#fff 19px 24px) 6}
+.t-round .jph{width:68%;margin:0 auto 46px;padding:6px;border-radius:50%;box-shadow:0 0 0 1.5px #c9d7e8,0 0 0 7px #fff,0 0 0 8.5px #a9c0da,0 10px 20px -10px #3d4a5c88}
+.t-round .jph::before{top:-4px;left:72%;transform:rotate(30deg)}
+.t-round .jph img{aspect-ratio:1;border-radius:50%}
+.t-round .jph figcaption{position:absolute;left:0;right:0;top:100%;padding-top:12px}
+.t-round .jph.empty{height:auto;aspect-ratio:1;border-radius:50%;box-shadow:none}
+.t-round .jtx{text-align:center}
+.t-film .jph{padding:18px 8px;background:#5d7898;box-shadow:0 8px 16px -10px #3d4a5c;transform:rotate(-1deg)}
+.t-film .jph::before,.t-film .jph::after{content:"";position:absolute;left:4px;right:4px;top:5px;width:auto;height:7px;transform:none;clip-path:none;background:repeating-linear-gradient(90deg,#fdfaf5 0 8px,#0000 8px 16px);border-radius:1px}
+.t-film .jph::after{top:auto;bottom:5px}
+.t-film .jph img{aspect-ratio:16/9;border-radius:2px}
+.t-film .jph figcaption{position:absolute;left:0;right:0;top:100%;padding-top:8px}
+.t-film .jtxw{margin-top:44px}
+.t-film .jph.empty{background:#5d7898;color:#e3ebf4;border:0}
+.t-film .jph.empty span{color:#e3ebf4}
+.t-ticket .jbody{display:flex;flex-direction:column}
+.t-ticket .jph{order:2;align-self:flex-end;width:58%;margin-top:20px;transform:rotate(4deg)}
+.t-ticket .jph.empty{height:110px}
+.t-ticket .jtxw{order:1;margin-top:4px;display:flex;padding:0;background:#fff;border-radius:10px;box-shadow:0 5px 14px -9px #3d4a5c88;-webkit-mask:radial-gradient(circle at 68px 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 68px 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 68px 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 68px 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat}
+.jstub{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#e3ebf4;border-right:1.5px dashed #a9c0da;color:#5d7898}
+.jstub b{font-family:'Noto Serif SC',serif;font-weight:400;font-size:28px;line-height:1}
+.jstub small{font-size:10px}
+.t-ticket .jtx{flex:1;min-width:0;padding:12px}
+.t-ticket .jcount{bottom:4px;right:10px}
+.t-card .jph{width:60%;margin-left:auto;margin-right:6%;transform:rotate(3deg);z-index:1}
+.t-card .jph::before{left:8px;top:-8px;width:44px;transform:rotate(-30deg)}
+.t-card .jph::after{content:"";position:absolute;right:-12px;top:-4px;width:44px;height:18px;transform:rotate(36deg);background:repeating-linear-gradient(135deg,#f6d9dfdd 0 5px,#fdf3f5dd 5px 10px)}
+.t-card .jtxw{margin-top:-18px;padding:34px 14px 14px;border-radius:4px;background:#e8eef5;box-shadow:0 4px 12px -9px #3d4a5c88}
+.t-card .jtxw::before{content:"今天";position:absolute;left:14px;top:-14px;padding:3px 12px 4px;border-radius:7px 7px 0 0;background:#f6d9df;font-size:12px;color:#a35d6e}
+.t-card .jtx{background:repeating-linear-gradient(#0000 0 calc(1.6em - 1px),#fff calc(1.6em - 1px) 1.6em)}
+.drawer.dtpl{gap:6px}
+.th-stamp b{left:6px;top:6px;width:22px;height:18px;border:2px dotted #fff;box-shadow:0 0 0 1px #c9d7e8}.th-stamp s{right:5px;top:9px;width:11px;height:11px;background:none;border:1px solid #8ea8c8}.th-stamp em{left:5px;right:5px;top:31px;bottom:5px;border:2px solid #f1c1ca}
+.th-round b{left:11px;top:5px;width:20px;height:20px;border-radius:50%}.th-round em{left:6px;right:6px;top:31px;bottom:5px}.th-round s{display:none}
+.th-film b{left:4px;right:4px;top:8px;height:16px;background:#5d7898;border:0;border-top:3px dotted #fff;border-bottom:3px dotted #fff}.th-film em{left:6px;right:6px;top:31px;bottom:5px}.th-film s{display:none}
+.th-ticket em{left:4px;right:4px;top:6px;height:22px;background:#e3ebf4;border-left:9px solid #c9d7e8;border-radius:2px}.th-ticket b{right:5px;bottom:6px;width:20px;height:15px;transform:rotate(5deg)}.th-ticket s{display:none}
+.th-card b{right:5px;top:5px;width:20px;height:15px;transform:rotate(5deg);z-index:1}.th-card em{left:4px;right:4px;top:18px;bottom:5px;background:#e8eef5;border-top:3px solid #f6d9df}.th-card s{display:none}
+.stabs{display:flex;gap:4px;overflow-x:auto;padding:0 2px 8px;scrollbar-width:none}
+.stabs button{flex:none;height:28px;padding:0 11px;border-radius:14px;font-size:12px;color:var(--type-3);background:#fff;box-shadow:inset 0 0 0 1px var(--blue-3)}
+.stabs button.on{color:var(--blue-ink);background:var(--blue-3);box-shadow:inset 0 0 0 1px #a9c0da}
+.drawer.dstk{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,50px);grid-auto-columns:50px;gap:6px}
+.drawer.dstk button{width:50px;height:50px;padding:4px}
+.jdeco img{display:block;width:100%;height:100%;object-fit:contain}
+.jrow img{display:block;width:28px;height:28px;object-fit:contain}
+.jrow button{display:block;padding:0;border:0;background:none;cursor:pointer}
+.jdeco{width:58px;height:58px;transform:rotate(8deg)}
+button.jdeco{padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.drawer button.leaf-none{font-size:12px;color:var(--type-3)}
+.cell .big img,.jst img,.drawer button img,.pc-stk img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.cell .big{width:24px;height:24px;top:31px;transform:translateX(-50%)}   
+.jst{transform:rotate(-4deg)}
+.pc-stk{width:56px;height:56px}
+.jtt,.jtt:focus{border-bottom:0}
+.jtx,.t-grid .jtx,.t-card .jtx{background:none}
+.t-grid .jtxw,.t-line .jtxw,.t-stamp .jtxw,.t-ticket .jtxw,.t-card .jtxw{padding:0 2px 6px;background:none;border:0;border-image:none;border-radius:0;box-shadow:none;-webkit-mask:none;mask:none}
+.t-grid .jtxw{padding-bottom:34px}
+.t-card .jtxw::before{display:none}
+.t-card .jtxw{margin-top:18px}
+.t-ticket .jtxw{display:flex;gap:10px;align-items:flex-start}
+.jstub{width:52px;padding:8px 0;border-radius:6px;border-right:0;background:#e3ebf4b0}
+.jstub b{font-size:22px}
+.t-ticket .jtx{padding:2px 4px}
+.th-grid em,.th-stamp em,.th-ticket em,.th-card em{background:repeating-linear-gradient(#0000 0 4px,#c9d7e8 4px 5px);border:0;box-shadow:none;border-radius:0}
+.th-line em{border-left:0}
+.th-ticket em{left:16px}
+.jr-pad{height:24px}
+.jr-bar{flex:none;padding:8px max(12px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 10px) max(12px,env(safe-area-inset-left,0px));background:#fdfaf5f5;box-shadow:0 -8px 18px -14px #3d4a5c88}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:30}
+.jr-bar .tools,.selbar{display:flex;gap:8px;align-items:center}
+.jr-bar .tools button{flex:1;min-width:0;height:40px;border-radius:20px;background:#fff;color:var(--type-1);font-size:13px;box-shadow:inset 0 0 0 1px var(--blue-2)}
+.jr-bar .tools button.on{background:var(--blue-3);color:var(--blue-ink)}
+.jr-bar .tools button.ok,.selbar button.ok{background:var(--blue-ink);color:#fff;box-shadow:none}
+.selbar span{flex:1;min-width:0;font-size:12px;color:var(--type-3);white-space:nowrap}
+.selbar button{flex:none;height:38px;padding:0 12px;border-radius:19px;background:#fff;font-size:13px;color:var(--type-1);box-shadow:inset 0 0 0 1px var(--blue-2)}
+.drawer{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.drawer button{flex:none;width:46px;height:46px;padding:6px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--blue-3)}
+.drawer button svg{display:block;width:100%;height:100%}
+.drawer .tp{width:66px;padding:0 7px}
+.drawer .tp i{display:block;height:16px}
+</style>
+</head><body>
+<div class="toast" id="toast" role="status"></div><div id="page"><div class="wrap">
+<div class="top" hidden><button type="button" class="back">‹</button></div>
+<div class="head"><h1>岁时记</h1><p>节气节日，我们的日子</p></div>
+
+
+<p class="lead" id="lead"></p>
+<div class="deck" id="deck"></div>
+<div class="tray" id="tray"></div>
+
+<div class="book">
+  <div class="tabs"><button type="button" data-v="month" class="on">月计划</button><button type="button" data-v="week">这一周</button><button type="button" id="ours">我们的日子</button><button type="button" id="paper">换纸</button><button type="button" id="deco">贴纸</button></div>
+  <div class="sheet2"><span class="holes"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tape blue"></span><span class="tape pink"></span><div class="mdeco" id="mdeco"></div>
+    <div data-view="month" class="on">
+      <div class="mh"><span class="big hw" id="mbig"></span><span class="sub"><b class="hw" id="mname"></b><small id="myear"></small></span>
+        <span class="nav"><button type="button" id="prev" aria-label="上个月">‹</button><button type="button" id="next" aria-label="下个月">›</button></span></div>
+      <div class="stamp" id="stamp"></div><p class="tline" id="tline"></p>
+      <div class="grid" id="grid"></div>
+      <div class="two"><div class="lst"><h4 class="hw">这个月</h4><ul id="lst"></ul></div>
+        <div class="card"><span class="tape mini"></span><h4 class="hw">今天</h4><div class="l" id="tl"></div><div class="hwn hw" id="tn"></div></div></div>
+    </div>
+    <div data-view="week"><div class="wkp"><h4 class="hw" id="wtitle">这一周</h4><div id="week"></div></div></div>
+  </div>
+</div>
+<p class="foot">上面点一个节气，看介绍，下面的手账也翻到那半个月</p>
+
+
+</div></div><script src="js/lunar-data.js"></script>
+<script src="js/store.js"></script>
+<script>
+const P = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">${d.split("|").map((x) => `<path d="${x}"/>`).join("")}${extra}</svg>`;
+const PINKF = 'fill="#f6d9df" stroke="#e3a0ae"';
+const STAMP_ART = {
+  立春: P("M4 3q8 1 9 18|M9 4q3 6 2 9|M14 6q4 5 6 9|M11 13q-3 0-4 3|M12 17q3 0 4 3|M18 12q-2 1-2 4"),
+  雨水: P("M7 4q-3 5 0 7q3-2 0-7Z|M16 3q-3 5 0 7q3-2 0-7Z|M11.5 12q-3 5 0 7q3-2 0-7Z|M4 21h16"),
+  惊蛰: P("M6 12a4 4 0 0 1 1-8 5 5 0 0 1 9 1 3.5 3.5 0 0 1 1 7Z|M12.5 13l-2.5 4h3.5l-2.5 5"),
+  春分: P("M2.5 9q5 .5 9.5 5 4.5-4.5 9.5-5-4 3-6 8l-3.5-2-3.5 2q-2-5-6-8Z|M12 14v-3"),
+  清明: P("M12 3l6 7-6 7-6-7Z|M6 10h12|M12 3v14|M12 17q-2 2 0 3t0 3"),
+  谷雨: P("M12 21v-9|M12 12q-6 0-7-6 6 0 7 6Z|M12 10q5-1 6-6-5 0-6 6Z|M5 21h14"),
+  立夏: P("M12 5q4 5 0 12q-4-7 0-12Z|M12 17q-7-1-8-8q6 1 8 8Z|M12 17q7-1 8-8q-6 1-8 8Z|M5 20q7-2 14 0"),
+  小满: P("M12 21V5|M12 8q-3-1-3-4 3 1 3 4Z|M12 8q3-1 3-4-3 1-3 4Z|M12 12q-3-1-3-4 3 1 3 4Z|M12 12q3-1 3-4-3 1-3 4Z|M12 16q-3-1-3-4 3 1 3 4Z|M12 16q3-1 3-4-3 1-3 4Z"),
+  芒种: P("M3 19q4.5-2 9 0t9 0|M8 18V9|M8 11q-2-2-3-5|M8 11q2-2 3-5|M16 18V8|M16 10q-2-2-3-5|M16 10q2-2 3-5"),
+  夏至: P("M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z|M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"),
+  小暑: P("M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z|M12 15v7|M8 6.5q4 3 8 0|M7 10q5 3 10 0"),
+  大暑: P("M4 13a8 5 0 1 0 16 0 8 5 0 1 0-16 0Z|M12 13V8|M12 13l5-2.5|M12 13l-5-2.5", '<circle cx="18" cy="4" r="1.2" fill="#f6d9df" stroke="#e3a0ae"/><circle cx="5" cy="5" r="1" fill="#f6d9df" stroke="#e3a0ae"/>'),
+  立秋: P("M5 20C5 10 11 5 21 4c0 10-6 16-16 16Z|M6 19 17 8|M10 15l-3-1|M13 12l-1-3"),
+  处暑: P("M6 17a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.5-1.5 4.5 4.5 0 0 1 2 9.5Z|M8 20h9"),
+  白露: P("M12 4q-5 7-5 10a5 5 0 0 0 10 0q0-3-5-10Z|M10 14a2 2 0 0 0 2 2|M3 21q3-3 3.5-8|M21 21q-3-3-3.5-8"),
+  秋分: P("M15 3.5a8.5 8.5 0 1 0 5.5 15 7 7 0 0 1-5.5-15Z", '<circle cx="18.5" cy="6" r="1" fill="currentColor" stroke="none"/>'),
+  寒露: P("M12 12m-2 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0|M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"),
+  霜降: P("M12 3l1.6 4 3-2-.6 4 4 .4-3 3 1.6 3-4-.8-.6 3.4h-4L9.4 17.6l-4 .8 1.6-3-3-3 4-.4-.6-4 3 2Z|M12 13v8"),
+  立冬: P("M3 20q6-3 9-9t9-7|M9 15l-3-4|M14 9l1-4|M17 6l3 1", `<circle cx="6" cy="10.5" r="1.6" ${PINKF}/><circle cx="15.2" cy="4.6" r="1.6" ${PINKF}/>`),
+  小雪: P("M12 4v16M5 8l14 8M5 16l14-8|M10 5.5 12 7l2-1.5M10 18.5 12 17l2 1.5"),
+  大雪: P("M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10|M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2|M3 10.3l3.3.7-1-3.2M21 13.7l-3.3-.7 1 3.2M3 13.7l3.3-.7-1 3.2M21 10.3l-3.3.7 1-3.2"),
+  冬至: P("M3 12h18a9 7 0 0 1-18 0Z|M8 21h8", `<circle cx="9" cy="9.5" r="2.6" fill="#fff"/><circle cx="14.6" cy="9.8" r="2.4" ${PINKF}/>`),
+  小寒: P("M12 12m-1 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0", `<g ${PINKF} stroke-width="1.1"><circle cx="12" cy="6.5" r="3"/><circle cx="17.2" cy="10.3" r="3"/><circle cx="15.2" cy="16.4" r="3"/><circle cx="8.8" cy="16.4" r="3"/><circle cx="6.8" cy="10.3" r="3"/></g><circle cx="12" cy="12" r="1.3" fill="#e3a0ae" stroke="none"/>`),
+  大寒: P("M9 3h6|M8 5.5h8q2.5 6 0 12.5H8q-2.5-6.5 0-12.5Z|M12 5.5v12.5|M8.5 11.5h7|M10 20.5h4|M12 18v4.5")
+};
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const add = (ds, n) => {
+  const d = /* @__PURE__ */ new Date(ds + "T00:00");
+  d.setDate(d.getDate() + n);
+  return iso(d);
+};
+const diff = (a, b) => Math.round((/* @__PURE__ */ new Date(a + "T00:00") - /* @__PURE__ */ new Date(b + "T00:00")) / 864e5);
+const md = (ds) => `${+ds.slice(5, 7)} 月 ${+ds.slice(8)} 日`;
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const ymAdd = (ym2, n) => {
+  const d = new Date(+ym2.slice(0, 4), +ym2.slice(5) - 1 + n, 1);
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
+};
+const CN_M = ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"];
+const WEEK = "日一二三四五六";
+const ORDER = ["立春", "雨水", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至", "小寒", "大寒"];
+const TERM_LINE = { 立冬: "水始冰，地始冻", 小雪: "虹藏不见", 大雪: "鹖鴠不鸣", 冬至: "蚯蚓结，日影最长", 小寒: "雁北乡", 大寒: "鸡始乳", 立春: "东风解冻", 雨水: "獭祭鱼", 惊蛰: "桃始华", 春分: "玄鸟至", 清明: "桐始华", 谷雨: "萍始生", 立夏: "蝼蝈鸣", 小满: "苦菜秀", 芒种: "螳螂生", 夏至: "鹿角解", 小暑: "温风至", 大暑: "腐草为萤", 立秋: "凉风至", 处暑: "鹰乃祭鸟", 白露: "鸿雁来", 秋分: "雷始收声", 寒露: "鸿雁来宾", 霜降: "豺乃祭兽" };
+const PINK = /* @__PURE__ */ new Set(["birthday", "anniversary", "custom", "us", "love"]);
+const API = "/api/shared-calendar";
+let TODAY = iso(/* @__PURE__ */ new Date());
+const MONTHS = {};
+let ov = null;
+const getJSON = async (url) => {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+};
+const send = async (method, path, body) => {
+  const r = await fetch(API + path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : void 0 });
+  if (!r.ok) {
+    let m = "";
+    try {
+      m = (await r.json()).detail;
+    } catch (_) {
+    }
+    throw new Error(typeof m === "string" && m ? m : "没写上，再试一次");
+  }
+  return r.json();
+};
+async function loadMonth(ym2, force) {
+  if (!force && MONTHS[ym2]) return MONTHS[ym2];
+  const p = await getJSON(`${API}?month=${encodeURIComponent(ym2)}`);
+  return MONTHS[ym2] = { special: p.special || {}, lunar: p.lunar || {}, events: p.events || [], notes: p.notes || [] };
+}
+const loadOv = async () => {
+  ov = await getJSON(`${API}/suishi`);
+  if (ov.today) TODAY = ov.today;
+};
+const lunar = (ds) => (MONTHS[ds.slice(0, 7)] || {}).lunar?.[ds] || "";
+const special = (ds) => (MONTHS[ds.slice(0, 7)] || {}).special?.[ds] || [];
+const localDay = (s) => iso(new Date(s));
+const hm = (s) => {
+  const d = new Date(s);
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+const dayEvents = (ds) => ((MONTHS[ds.slice(0, 7)] || {}).events || []).filter((e) => e.precision === "day" ? localDay(e.starts_at) <= ds && ds < localDay(e.ends_at) || localDay(e.starts_at) === ds : localDay(e.starts_at) === ds);
+const dayNotes = (ds) => ((MONTHS[ds.slice(0, 7)] || {}).notes || []).filter((n) => n.day === ds);
+const together = (ds = TODAY) => ov && ov.together_start ? diff(ds, ov.together_start) : 0;
+let TERMS = [];
+function collectTerms() {
+  const all = [];
+  Object.keys(MONTHS).sort().forEach((ym2) => Object.entries(MONTHS[ym2].special).forEach(([ds, xs]) => xs.forEach((x) => {
+    if (x.kind === "term") all.push({ d: ds, n: x.title });
+  })));
+  all.sort((a, b) => a.d < b.d ? -1 : 1);
+  all.forEach((t, i) => {
+    t.end = all[i + 1] ? add(all[i + 1].d, -1) : add(t.d, 14);
+  });
+  let c = all.findLastIndex ? all.findLastIndex((t) => t.d <= TODAY) : -1;
+  if (c < 0) {
+    for (let i = all.length - 1; i >= 0; i--) if (all[i].d <= TODAY) {
+      c = i;
+      break;
+    }
+  }
+  TERMS = all.slice(Math.max(0, c), Math.max(0, c) + 24);
+}
+const byName = (n) => TERMS.find((t) => t.n === n);
+const termNow = () => TERMS[0] || null;
+const spanDays = (t) => {
+  const out = [];
+  for (let ds = t.d; ds <= t.end; ds = add(ds, 1)) out.push(ds);
+  return out;
+};
+let sheetEl, bgEl;
+function sheet({ title, body, onOpen, onSave, saveText = "好" }) {
+  closeSheet();
+  bgEl = document.createElement("div");
+  bgEl.className = "sheet-bg";
+  sheetEl = document.createElement("div");
+  sheetEl.className = "sheet";
+  sheetEl.setAttribute("role", "dialog");
+  sheetEl.setAttribute("aria-label", title);
+  sheetEl.innerHTML = `<div class="grab"></div><h3>${title}</h3>${body}` + (onSave ? `<div class="acts"><button type="button" class="btn ghost" data-x>算了</button><button type="button" class="btn" data-ok>${saveText}</button></div>` : "");
+  document.body.append(bgEl, sheetEl);
+  bgEl.onclick = closeSheet;
+  sheetEl.querySelector("[data-x]")?.addEventListener("click", closeSheet);
+  const ok = sheetEl.querySelector("[data-ok]");
+  ok?.addEventListener("click", async () => {
+    if (ok.disabled) return;
+    ok.disabled = true;
+    try {
+      if (await onSave(sheetEl) !== false) closeSheet();
+    } finally {
+      ok.disabled = false;
+    }
+  });
+  onOpen && onOpen(sheetEl);
+  const s = sheetEl, b = bgEl;
+  requestAnimationFrame(() => {
+    if (!s.isConnected) return;
+    b.classList.add("show");
+    s.classList.add("show");
+  });
+}
+function closeSheet() {
+  if (!sheetEl) return;
+  const s = sheetEl, b = bgEl;
+  sheetEl = bgEl = null;
+  s.classList.remove("show");
+  b.classList.remove("show");
+  setTimeout(() => {
+    s.remove();
+    b.remove();
+  }, 300);
+}
+function toast(t) {
+  const el = $("toast");
+  el.textContent = t;
+  el.classList.add("show");
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.classList.remove("show"), 1900);
+}
+const STICKS = ["✦", "♡", "☾", "☀", "✉", "☕"];
+const tag = (s) => `<span class="ss-tag k-${s.kind}">${esc(s.title)}</span>`;
+const who = () => "";
+function confirmDel(ds, path) {
+  sheet({
+    title: "撕掉这一条？",
+    body: '<p class="ss-empty" style="font-size:13px">撕了就找不回来了。</p>',
+    saveText: "撕掉",
+    async onSave() {
+      try {
+        await send("DELETE", "/" + path);
+      } catch (e) {
+        toast(e.message);
+        return false;
+      }
+      await loadMonth(ds.slice(0, 7), true);
+      if (J) J.sel = null;
+      render();
+      jrDraw();
+      toast("撕掉了");
+    }
+  });
+}
+const dayName = (d) => d.kind === "birthday" ? d.who === "her" ? "我的生日" : d.who === "his" ? "TA 的生日" : esc(d.title) : esc(d.title);
+function ours() {
+  const list = (ov?.days || []).map((d) => `<li><b>${dayName(d)}</b><span class="tx">${d.calendar === "lunar" ? "农历" : ""}${d.month} 月 ${d.day} 日</span><button type="button" class="ss-del" data-del="${esc(d.id)}">删</button></li>`).join("");
+  sheet({
+    title: "我们的日子",
+    body: `<label class="field-l">在一起的那天（不填就不算「在一起第几天」）</label><input class="field" type="date" data-together value="${esc(ov?.together_start || "")}">${together() > 0 ? `<p class="ss-sub">今天是在一起第 ${together()} 天</p>` : ""}<ul class="ss-list">${list}</ul>
+    <label class="field-l">再添一个，每年都会回来</label>
+    <div class="ss-seg" data-kind><button type="button" data-v="her" class="on">我的生日</button><button type="button" data-v="his">TA 的生日</button><button type="button" data-v="anniversary">纪念日</button></div>
+    <input class="field" data-title placeholder="叫什么（纪念日才要写）" maxlength="24" hidden>
+    <div class="ss-row"><div class="ss-seg" data-cal><button type="button" data-v="solar" class="on">公历</button><button type="button" data-v="lunar">农历</button></div>
+    <input class="field" type="number" inputmode="numeric" min="1" max="12" placeholder="月" data-m><input class="field" type="number" inputmode="numeric" min="1" max="31" placeholder="日" data-d></div>`,
+    saveText: "记下",
+    onOpen(el) {
+      el.querySelectorAll(".ss-seg").forEach((g) => g.querySelectorAll("button").forEach((b) => b.onclick = () => {
+        g.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+        el.querySelector("[data-title]").hidden = el.querySelector("[data-kind] .on").dataset.v !== "anniversary";
+      }));
+      el.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => sheet({
+        title: "删掉这个日子？",
+        body: '<p class="ss-empty" style="font-size:13px">删了以后月历上就不再标它。</p>',
+        saveText: "删掉",
+        async onSave() {
+          try {
+            await send("DELETE", "/days/" + encodeURIComponent(b.dataset.del));
+          } catch (e) {
+            toast(e.message);
+            return false;
+          }
+          await refreshAll();
+          toast("删掉了");
+        }
+      }));
+    },
+    async onSave(el) {
+      const k = el.querySelector("[data-kind] .on").dataset.v, m = +el.querySelector("[data-m]").value, d = +el.querySelector("[data-d]").value, tg = el.querySelector("[data-together]").value;
+      if (tg !== (ov?.together_start || "")) await send("POST", "/settings", { together_start: tg });
+      if (!m && !d) {
+        await refreshAll();
+        toast("记下了");
+        return;
+      }
+      if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) {
+        toast("月和日要写对");
+        return false;
+      }
+      const body = { title: el.querySelector("[data-title]").value.trim(), kind: k === "anniversary" ? "anniversary" : "birthday", who: k === "anniversary" ? "" : k, calendar: el.querySelector("[data-cal] .on").dataset.v, month: m, day: d };
+      try {
+        await send("POST", "/days", body);
+      } catch (e) {
+        toast(e.message === "这个日期不存在。" ? "这一天不存在，再看看" : e.message);
+        return false;
+      }
+      await refreshAll();
+      toast("记下了，每年都会回来");
+    }
+  });
+}
+async function refreshAll() {
+  await Promise.all([loadOv(), ...Object.keys(MONTHS).map((ym2) => loadMonth(ym2, true))]);
+  collectTerms();
+  render();
+}
+const W6 = 'stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const STK = {
+  snow: `<svg viewBox="0 0 30 30"><path d="M15 4v22M5.5 9.5l19 11M5.5 20.5l19-11" ${W6}/><path d="M15 4v22M5.5 9.5l19 11M5.5 20.5l19-11" stroke="#a9c0da" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="15" r="3" fill="#e3ebf4" stroke="#a9c0da" stroke-width="1.2"/></svg>`,
+  tang: `<svg viewBox="0 0 30 30"><path d="M4 15h22a11 9 0 0 1-22 0Z" ${W6} fill="#fff"/><path d="M4 15h22a11 9 0 0 1-22 0Z" fill="#e3ebf4" stroke="#a9c0da" stroke-width="1.2"/><circle cx="11.5" cy="12.5" r="3.6" fill="#fff" stroke="#f1c1ca" stroke-width="1.2"/><circle cx="18.5" cy="12.8" r="3.4" fill="#fbe3e7" stroke="#f1c1ca" stroke-width="1.2"/></svg>`,
+  plum: `<svg viewBox="0 0 30 30"><g ${W6} fill="#fff"><circle cx="15" cy="8" r="4.5"/><circle cx="22" cy="13" r="4.5"/><circle cx="19.5" cy="21" r="4.5"/><circle cx="10.5" cy="21" r="4.5"/><circle cx="8" cy="13" r="4.5"/></g><g fill="#fbe3e7" stroke="#e3b2bc" stroke-width="1"><circle cx="15" cy="8" r="4.2"/><circle cx="22" cy="13" r="4.2"/><circle cx="19.5" cy="21" r="4.2"/><circle cx="10.5" cy="21" r="4.2"/><circle cx="8" cy="13" r="4.2"/></g><circle cx="15" cy="15" r="2" fill="#e3a0ae"/></svg>`,
+  leaf: `<svg viewBox="0 0 30 30"><path d="M6 24C6 12 13 6 25 5c0 12-7 19-19 19Z" ${W6} fill="#fff"/><path d="M6 24C6 12 13 6 25 5c0 12-7 19-19 19Z" fill="#dfe8f2" stroke="#a9c0da" stroke-width="1.2"/><path d="M7 23 21 9" stroke="#a9c0da" stroke-width="1.1"/></svg>`,
+  bow: `<svg viewBox="0 0 30 30"><path d="M15 14 4 8v13Zm0 0 11-6v13Z" ${W6} fill="#fff"/><path d="M15 14 4 8v13Zm0 0 11-6v13Z" fill="#c9d7e8" stroke="#8ea8c8" stroke-width="1.1" stroke-linejoin="round"/><circle cx="15" cy="14" r="2.6" fill="#e3ebf4" stroke="#8ea8c8"/><path d="m14 16-3 9M16 16l3 9" stroke="#8ea8c8" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  cake: `<svg viewBox="0 0 30 30"><path d="M5 25V15h20v10ZM8 15v-3h14v3M15 12V7" ${W6} fill="#fff"/><path d="M5 25V15h20v10Z" fill="#fbe3e7" stroke="#e3a0ae" stroke-width="1.2"/><path d="M8 15v-3h14v3" fill="#fff" stroke="#e3a0ae" stroke-width="1.2"/><path d="M5 19q2.5 2 5 0t5 0 5 0 5 0" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M15 12V8" stroke="#a9c0da" stroke-width="1.4"/><path d="M15 4.5q1.6 1.8 0 3-1.6-1.2 0-3Z" fill="#f1c1ca"/></svg>`,
+  heart: `<svg viewBox="0 0 30 30"><path d="M15 25C7 20 3 15 5 10c2-4.5 7.5-4.5 10 0 2.5-4.5 8-4.5 10 0 2 5-2 10-10 15Z" ${W6} fill="#fff"/><path d="M15 25C7 20 3 15 5 10c2-4.5 7.5-4.5 10 0 2.5-4.5 8-4.5 10 0 2 5-2 10-10 15Z" fill="#f6d9df" stroke="#e3a0ae" stroke-width="1.2"/></svg>`
+};
+const TERM_STK = { 小雪: "snow", 大雪: "snow", 冬至: "tang", 小寒: "plum", 大寒: "plum", 立春: "plum" };
+const stkOf = (s) => s.kind === "term" ? STK[TERM_STK[s.title] || "leaf"] : s.kind === "fest" ? STK.bow : s.kind === "birthday" ? STK.cake : STK.heart;
+const MO = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M5 3q8 1 9 18M10 4q3 6 2 9M15 6q4 5 5 9"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 5q4 5 0 12q-4-7 0-12ZM12 17q-7-1-8-8q6 1 8 8ZM12 17q7-1 8-8q-6 1-8 8Z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 3l1.6 4 3-2-.6 4 4 .4-3 3 1.6 3-4-.8-.6 3.4h-4L9.4 17.6l-4 .8 1.6-3-3-3 4-.4-.6-4 3 2Z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10"/></svg>'
+];
+let ym = TODAY.slice(0, 7), open = null, view = "month", ready = false;
+const openT = () => byName(open) || termNow();
+const inTerm = (ds) => {
+  const x = openT();
+  return !!x && ds >= x.d && ds <= x.end;
+};
+function drawDeck() {
+  const box = $("deck"), cur = termNow();
+  if (!cur) {
+    box.innerHTML = "";
+    $("tray").innerHTML = "";
+    return;
+  }
+  box.className = "deck v-stamp";
+  box.innerHTML = ["春", "夏", "秋", "冬"].map((s, r) => `<div class="srow s${r}">${ORDER.slice(r * 6, r * 6 + 6).map((n) => {
+    const x2 = byName(n);
+    if (!x2) return `<span class="it"></span>`;
+    const pink = spanDays(x2).some((ds) => special(ds).some((q) => PINK.has(q.kind))), dt = `${+x2.d.slice(5, 7)}.${+x2.d.slice(8)}`;
+    return `<button type="button" class="it${n === openT().n ? " on" : ""}" data-n="${n}" aria-label="${n}，${md(x2.d)}"><span class="in"><span class="mo">${STAMP_ART[n] || ""}</span><b>${n}</b><small>${dt}</small></span>${pink ? '<i class="pk"></i>' : ""}</button>`;
+  }).join("")}</div>`).join("");
+  box.querySelectorAll(".it[data-n]").forEach((b) => b.onclick = async () => {
+    open = b.dataset.n;
+    const x2 = openT();
+    ym = x2.d.slice(0, 7);
+    await ensure(ym);
+    render();
+  });
+  const x = openT(), isNow = x === termNow(), left = diff(x.d, TODAY);
+  const tiles = isNow ? (ov?.upcoming || []).map((u) => ({ day: u.day, title: u.title, kind: u.kind })) : spanDays(x).flatMap((d) => special(d).filter((q) => !(q.kind === "term" && q.title === x.n)).map((q) => ({ day: d, title: q.title, kind: q.kind })));
+  const when = (d) => {
+    const n = diff(d, TODAY);
+    return n > 0 ? `${n} 天后` : n === 0 ? "就是今天" : "过去了";
+  };
+  $("tray").innerHTML = `<h4>${x.n}<small>${md(x.d)} — ${md(x.end)}</small></h4><p>${esc(TERM_LINE[x.n] || "")}${left > 0 ? ` · 还有 ${left} 天` : x.end >= TODAY ? " · 就是现在" : ""}</p>` + (tiles.length ? `<p class="row-h">${isNow ? "快到的日子" : "这半个月里"}</p><div class="minis">${tiles.map((u) => `<button type="button" class="mini${PINK.has(u.kind) ? " pink" : ""}" data-ds="${u.day}"><small>${md(u.day)}</small><b>${esc(u.title.replace(/^在一起/, ""))}</b><span>${when(u.day)}</span></button>`).join("")}</div>` : "");
+  $("tray").querySelectorAll(".mini").forEach((b) => b.onclick = async () => {
+    await ensure(b.dataset.ds.slice(0, 7));
+    journal(b.dataset.ds);
+  });
+}
+async function ensure(m) {
+  const need = [m, ...weekOfToday().map((d) => d.slice(0, 7))].filter((v, i, a) => a.indexOf(v) === i && !MONTHS[v]);
+  if (need.length) await Promise.all(need.map((v) => loadMonth(v).catch(() => null)));
+}
+const weekOfToday = () => {
+  const d0 = /* @__PURE__ */ new Date(TODAY + "T00:00"), mon = add(TODAY, -((d0.getDay() + 6) % 7));
+  return Array.from({ length: 7 }, (_, i) => add(mon, i));
+};
+function render() {
+  if (!ready) return;
+  const y = +ym.slice(0, 4), m = +ym.slice(5) - 1, t = termNow(), x = openT();
+  const sp0 = special(TODAY);
+  $("lead").innerHTML = `今天 <b>${md(TODAY)}</b> · 农历${esc(lunar(TODAY))}${sp0.length ? " · <em>" + sp0.map((q) => esc(q.title)).join(" · ") + "</em>" : ""}<br>${[t ? `正在<b>${t.n}</b>里` : "", together() > 0 ? `在一起第 <em>${together()}</em> 天` : ""].filter(Boolean).join(" · ")}`;
+  $("mbig").textContent = m + 1;
+  $("mname").textContent = CN_M[m];
+  $("myear").textContent = y;
+  $("stamp").innerHTML = x ? `<small>${x === t ? "此刻节气" : "翻到这里"}</small><b>${x.n}</b><small>${+x.d.slice(5, 7)}.${+x.d.slice(8)}—${+x.end.slice(5, 7)}.${+x.end.slice(8)}</small>` : "";
+  $("tline").innerHTML = x ? `<b>${x.n}</b> · ${esc(TERM_LINE[x.n] || "")}<i></i>蓝线划过的是${x.n}这半个月` : "";
+  drawDeck();
+  let h = "一二三四五六日".split("").map((w, i) => `<span class="wk${i > 4 ? " we" : ""}">${w}</span>`).join("") + '<span class="cell blank"></span>'.repeat((new Date(y, m, 1).getDay() + 6) % 7);
+  const list = [];
+  for (let d = 1, n = new Date(y, m + 1, 0).getDate(); d <= n; d++) {
+    const ds = `${ym}-${pad(d)}`, sp = special(ds), s = sp[0], hd = headOf(ds), words = [...dayEvents(ds).map((e) => e.title), ...dayNotes(ds).filter((q) => q !== hd && q.content !== BLANK && !q.image_name).map((q) => q.content)];
+    sp.forEach((q) => list.push({ ds, ...q }));
+    const wd = (/* @__PURE__ */ new Date(ds + "T00:00")).getDay(), it = inTerm(ds);
+    const c = ["cell", hd ? "has" : "", it ? "in" : "", it && (ds === x.d || wd === 1) ? "in0" : "", it && (ds === x.end || wd === 0) ? "in1" : "", ds === TODAY ? "t" : "", ds > TODAY ? "later" : ""].filter(Boolean).join(" ");
+    h += `<button type="button" class="${c}" data-ds="${ds}" aria-label="${md(ds)}${s ? "，" + esc(s.title) : ""}"><b>${d}</b><small>${esc(s ? s.title.replace("在一起", "") : lunar(ds))}</small>${s ? `<span class="stk">${stkOf(s)}</span>` : ""}${hd ? `<span class="big">${dayArt(hd.sticker)}</span>${headText(hd) ? `<span class="hl hw">${esc(headText(hd))}</span>` : ""}` : words.length ? `<span class="w hw">${esc(words[0])}</span>` : ""}</button>`;
+  }
+  const tail = (7 - ((new Date(y, m, 1).getDay() + 6) % 7 + new Date(y, m + 1, 0).getDate()) % 7) % 7;
+  $("grid").innerHTML = h + '<span class="cell blank"></span>'.repeat(tail);
+  $("grid").querySelectorAll(".cell[data-ds]").forEach((b) => b.onclick = () => journal(b.dataset.ds));
+  $("lst").innerHTML = list.map((q) => `<li><i class="${PINK.has(q.kind) ? "p" : ""}"></i>${esc(q.title)}<span>${+q.ds.slice(5, 7)}.${+q.ds.slice(8)}</span></li>`).join("") || "<li>这个月很安静</li>";
+  const d0 = /* @__PURE__ */ new Date(TODAY + "T00:00"), nx = (ov?.upcoming || [])[0];
+  $("tl").innerHTML = `${md(TODAY)} · 星期${WEEK[d0.getDay()]}<br>农历${esc(lunar(TODAY))}${sp0.length ? " · " + esc(sp0[0].title) : t ? ` · ${t.n}里` : ""}`;
+  $("tn").textContent = [together() > 0 ? `在一起第 ${together()} 天` : "", nx ? `再过 ${nx.in_days} 天${nx.title}` : ""].filter(Boolean).join("，");
+  const wk = weekOfToday();
+  $("wtitle").textContent = `这一周 · ${md(wk[0])} 起`;
+  $("week").innerHTML = wk.map((ds) => {
+    const sp = special(ds), words = [...dayEvents(ds).map((e) => (e.precision === "day" ? "" : hm(e.starts_at) + " ") + e.title), ...dayNotes(ds).filter((q) => q.content !== BLANK).map((q) => q.content)];
+    return `<button type="button" class="wrow${ds === TODAY ? " t" : ""}" data-ds="${ds}"><span class="d"><b>${+ds.slice(8)} 日</b>周${WEEK[(/* @__PURE__ */ new Date(ds + "T00:00")).getDay()]} · ${esc(lunar(ds))}</span><span class="n hw">${sp.map((q) => `<span class="tg${PINK.has(q.kind) ? " p" : ""}">${esc(q.title)}</span>`).join("")}${words.length ? esc(words.join("；")) : sp.length ? "" : "<em>空着</em>"}</span></button>`;
+  }).join("");
+  $("week").querySelectorAll(".wrow").forEach((b) => b.onclick = () => journal(b.dataset.ds));
+  mdDraw();
+}
+document.querySelectorAll(".tabs [data-v]").forEach((b) => b.onclick = () => {
+  view = b.dataset.v;
+  document.querySelectorAll(".tabs [data-v]").forEach((q) => q.classList.toggle("on", q === b));
+  document.querySelectorAll("[data-view]").forEach((q) => q.classList.toggle("on", q.dataset.view === view));
+});
+const go = async (n) => {
+  ym = ymAdd(ym, n);
+  try {
+    await ensure(ym);
+  } catch (_) {
+    toast("这个月暂时翻不开");
+  }
+  render();
+};
+$("prev").onclick = () => go(-1);
+$("next").onclick = () => go(1);
+$("ours").onclick = ours;
+const PAPERS = [["dot", "点阵"], ["grid", "方格"], ["line", "横线"], ["mist", "雾蓝格"], ["washi", "和纸"], ["air", "航空信"]];
+let paper = "dot";
+try {
+  paper = localStorage.getItem("suishi-paper") || "dot";
+} catch (_) {
+}
+const setPaper = (p) => document.querySelectorAll(".sheet2").forEach((el) => PAPERS.forEach(([k]) => el.classList.toggle("p-" + k, k === p)));
+setPaper(paper);
+$("paper").onclick = () => {
+  const i = (PAPERS.findIndex((q) => q[0] === paper) + 1) % PAPERS.length;
+  paper = PAPERS[i][0];
+  setPaper(paper);
+  toast("换成" + PAPERS[i][1]);
+  try {
+    localStorage.setItem("suishi-paper", paper);
+  } catch (_) {
+  }
+};
+const leave = () => history.back();
+document.querySelector(".back").onclick = leave;
+(async function boot() {
+  $("lead").textContent = "正在翻开岁时记…";
+  try {
+    await loadOv();
+    ym = TODAY.slice(0, 7);
+    await ensure(ym);
+    ready = true;
+    collectTerms();
+    render();
+    const more = [];
+    for (let i = -1; i <= 13; i++) more.push(ymAdd(TODAY.slice(0, 7), i));
+    await Promise.all(more.map((v) => loadMonth(v).catch(() => null)));
+    collectTerms();
+    render();
+  } catch (_) {
+    $("lead").textContent = "暂时翻不开岁时记，等一下再试";
+  }
+})();
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const hash = (s) => {
+  let h = 7;
+  for (const c of String(s)) h = h * 31 + c.charCodeAt(0) | 0;
+  return Math.abs(h);
+};
+const tilt = (id) => hash(id) % 11 - 5;
+const PHOTO_DEFAULT = "留在这天的小照片";
+const assetUrl = (id) => window.__assetUrl && window.__assetUrl(id) || `${API}/assets/${encodeURIComponent(id)}`;
+let DECO = {};
+try {
+  DECO = JSON.parse(localStorage.getItem("suishi-deco") || "{}") || {};
+} catch (_) {
+  DECO = {};
+}
+const saveDeco = () => {
+  try {
+    localStorage.setItem("suishi-deco", JSON.stringify(DECO));
+  } catch (_) {
+  }
+};
+const decoList = (k) => DECO[k] = DECO[k] || [];
+const metaOf = (ds) => DECO["@" + ds] = DECO["@" + ds] || {};
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const two = (d, fill, stroke, more = "") => `<svg viewBox="0 0 30 30"><path d="${d}" ${W6} fill="#fff"/><path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="1.2" stroke-linejoin="round"/>${more}</svg>`;
+const EXTRA = {
+  star: two("M15 4l3.2 6.6 7.3 1-5.3 5.1 1.3 7.3L15 20.6 8.5 24l1.3-7.3L4.5 11.6l7.3-1Z", "#e3ebf4", "#8ea8c8"),
+  spark: two("M15 3q1.6 10.4 12 12q-10.4 1.6-12 12q-1.6-10.4-12-12q10.4-1.6 12-12Z", "#fbe3e7", "#e3a0ae"),
+  moon: two("M19 4.5a10.5 10.5 0 1 0 6.5 15.5A8.5 8.5 0 0 1 19 4.5Z", "#eef3f9", "#a9c0da"),
+  cloud: two("M9 23a5.2 5.2 0 0 1-.7-10.4 7.2 7.2 0 0 1 13.6-1.6A5.8 5.8 0 0 1 22 23Z", "#fff", "#a9c0da"),
+  letter: two("M4.5 8.5h21v15h-21Z", "#fff", "#8ea8c8", '<path d="M4.5 8.5 15 17l10.5-8.5" fill="none" stroke="#8ea8c8" stroke-width="1.2" stroke-linejoin="round"/><path d="M15 21.2c-2-1.3-3-2.4-2.6-3.5.4-1 1.8-1 2.6.1.8-1.1 2.2-1.1 2.6-.1.4 1.1-.6 2.2-2.6 3.5Z" fill="#f1c1ca"/>'),
+  flower: `<svg viewBox="0 0 30 30"><g ${W6} fill="#fff"><circle cx="15" cy="8" r="4.5"/><circle cx="22" cy="13" r="4.5"/><circle cx="19.5" cy="21" r="4.5"/><circle cx="10.5" cy="21" r="4.5"/><circle cx="8" cy="13" r="4.5"/></g><g fill="#e3ebf4" stroke="#8ea8c8" stroke-width="1"><circle cx="15" cy="8" r="4.2"/><circle cx="22" cy="13" r="4.2"/><circle cx="19.5" cy="21" r="4.2"/><circle cx="10.5" cy="21" r="4.2"/><circle cx="8" cy="13" r="4.2"/></g><circle cx="15" cy="15" r="2" fill="#f1c1ca"/></svg>`
+};
+const PICS = ["cup", "tulip", "umbrella", "lamp", "cake", "journal", "kitten", "bunny", "clock", "snowman"];
+const picUrl = (n) => (window.__stkBase || "stickers/") + n + ".webp";
+const DECO_PICS = ["snow", "berry", "icecream", "milktea", "toast", "tangyuan", "bell", "letter", "candy", "maple", "cookie", "crane"];
+const set12 = (k) => Array.from({ length: 12 }, (_, i) => `${k}-${String(i + 1).padStart(2, "0")}`);
+const STK_PACKS = [
+  ["常用", PICS],
+  ["甜品", [...set12("sweet"), "berry", "icecream", "milktea", "toast", "cookie", "candy"]],
+  ["家常菜", set12("home")],
+  ["春", set12("spring")],
+  ["夏", set12("summer")],
+  ["秋", [...set12("autumn"), "maple"]],
+  ["冬", [...set12("winter"), "snow", "tangyuan", "bell"]],
+  ["装饰", [...set12("deco"), "letter", "crane"]],
+  ["花朵", [...set12("flowera"), ...set12("flowerb")]]
+].map(([n, l]) => [n, l.map((x) => "p-" + x)]);
+let STAB = 0;
+try {
+  STAB = Math.min(+localStorage.getItem("suishi-stab") || 0, STK_PACKS.length - 1);
+} catch (_) {
+}
+function bindStab(bar, redraw) {
+  const tabs = bar.querySelector(".stabs"), on = tabs && tabs.querySelector(".on");
+  if (on) tabs.scrollLeft = Math.max(0, on.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2);
+  bar.querySelectorAll("[data-stab]").forEach((b) => b.onclick = () => {
+    STAB = +b.dataset.stab;
+    try {
+      localStorage.setItem("suishi-stab", STAB);
+    } catch (_) {
+    }
+    redraw();
+    const d = bar.querySelector(".dstk");
+    if (d) d.scrollLeft = 0;
+  });
+}
+const STKALL = (k) => String(k).startsWith("p-") ? `<img src="${picUrl(k.slice(2))}" alt="" draggable="false" decoding="async">` : STK[k] || EXTRA[k] || "";
+const svgTape = (svg, base) => `url('data:image/svg+xml,${encodeURIComponent(svg)}') 0 0/auto 100% repeat-x,${base}`;
+const TAPES = {
+  blue: "repeating-linear-gradient(90deg,#c9d7e8d0 0 6px,#e3ebf4d0 6px 12px)",
+  pink: "repeating-linear-gradient(135deg,#f6d9dfdd 0 5px,#fdf3f5dd 5px 10px)",
+  dot: "radial-gradient(circle,#a9c0da 1.3px,#0000 1.8px) 0 0/8px 8px,#eef3f9dd",
+  check: "linear-gradient(90deg,#f1c1ca55 50%,#0000 50%) 0 0/10px 10px,linear-gradient(#f1c1ca55 50%,#0000 50%) 0 0/10px 10px,#fdf6f7dd",
+  rule: "repeating-linear-gradient(0deg,#a9c0da99 0 1px,#0000 1px 5px),#f6f9fcdd",
+  mist: "#dfe8f2d9",
+  gingham: "linear-gradient(90deg,#a9c0da55 50%,#0000 50%) 0 0/12px 12px,linear-gradient(#a9c0da55 50%,#0000 50%) 0 0/12px 12px,#f6f9fcdd",
+  pinkdot: "radial-gradient(circle,#efb3c0 1.7px,#0000 2.2px) 0 0/10px 10px,#fffbf7e6",
+  snowdot: "radial-gradient(circle,#fff 1.6px,#0000 2.1px) 0 0/10px 10px,radial-gradient(circle,#ffffffaa 1px,#0000 1.5px) 5px 5px/10px 10px,#bccde2dd",
+  candy: "repeating-linear-gradient(45deg,#c9d7e8dd 0 6px,#fdf8f4dd 6px 10px,#f6d9dfdd 10px 16px,#fdf8f4dd 16px 20px)",
+  sage: "repeating-linear-gradient(90deg,#d3e6c4d6 0 8px,#eef5e8d6 8px 16px)",
+  berry: "repeating-linear-gradient(0deg,#0000 0 3px,#e9a3ad66 3px 5px,#0000 5px 17px,#e9a3ad66 17px 19px,#0000 19px 22px),#fdf3f5e0",
+  heart: svgTape('<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M10 15C6 12 4 10 5 7.5 6 5.5 8.6 5.6 10 7.6 11.4 5.6 14 5.5 15 7.5 16 10 14 12 10 15Z" fill="#f1c1ca"/></svg>', "#fffaf6e6"),
+  star: svgTape('<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"><path d="M11 4l1.8 3.9 4.2.5-3.1 2.9.8 4.2L11 13.4 7.3 15.5l.8-4.2L5 8.4l4.2-.5Z" fill="#a9c0da"/></svg>', "#eef3f9e0"),
+  lace: "radial-gradient(circle at 50% 0,#fff 3px,#0000 3.5px) 0 0/10px 22px repeat-x,radial-gradient(circle at 50% 100%,#fff 3px,#0000 3.5px) 0 100%/10px 22px repeat-x,radial-gradient(circle,#ffffffcc 1px,#0000 1.5px) 0 0/6px 6px,#f6d9dfdd",
+  maple: "repeating-linear-gradient(90deg,#d9837a44 0 2px,#0000 2px 9px),linear-gradient(#0000 40%,#d9837a55 40% 60%,#0000 60%),#fbf1ebe6"
+};
+const TAPE_SET = Object.keys(TAPES);
+function pieceHTML(p) {
+  const st = `left:${(p.x * 100).toFixed(2)}%;top:${(p.y * 100).toFixed(2)}%;--r:${p.r || 0}deg;--s:${p.s || 1}` + (p.w ? `;width:${p.w}px` : "") + (p.t === "tape" ? `;background:${TAPES[p.v] || TAPES.blue}` : "");
+  return `<div class="pc pc-${p.t}${p.his ? " his" : ""}" data-k="${esc(p.key)}" style="${st}">${p.inner || ""}</div>`;
+}
+function dragIn(box, el, { onMove, onTap }) {
+  el.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const r = box.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, x0 = parseFloat(el.style.left), y0 = parseFloat(el.style.top);
+    let moved = false;
+    try {
+      el.setPointerCapture(e.pointerId);
+    } catch (_) {
+    }
+    const mv = (ev) => {
+      if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+      if (!moved) {
+        moved = true;
+        el.classList.add("lift");
+      }
+      el.style.left = clamp(x0 + (ev.clientX - sx) / r.width * 100, -6, 94) + "%";
+      el.style.top = clamp(y0 + (ev.clientY - sy) / r.height * 100, -3, 96) + "%";
+    };
+    const up = () => {
+      el.removeEventListener("pointermove", mv);
+      el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", up);
+      el.classList.remove("lift");
+      moved ? onMove(parseFloat(el.style.left) / 100, parseFloat(el.style.top) / 100) : onTap();
+    };
+    el.addEventListener("pointermove", mv);
+    el.addEventListener("pointerup", up);
+    el.addEventListener("pointercancel", up);
+  });
+}
+const SNAP = (r) => {
+  const n = Math.round(r / 45) * 45;
+  return Math.abs(r - n) < 4 ? n : r;
+};
+const angOf = (ax, ay, bx, by) => Math.atan2(by - ay, bx - ax) * 180 / Math.PI;
+const looks = (el, q) => {
+  el.style.setProperty("--r", q.r + "deg");
+  el.style.setProperty("--s", q.s);
+  if (q.w) el.style.width = q.w + "px";
+  if (q.x != null) {
+    el.style.left = (q.x * 100).toFixed(2) + "%";
+    el.style.top = (q.y * 100).toFixed(2) + "%";
+  }
+};
+const shape = (p) => ({ r: rot180(p.r), s: p.s || 1, ...p.t === "tape" ? { w: p.w || 96 } : {} });
+function bindPieces(box, ps, ctl) {
+  box._ps = ps;
+  box._ctl = ctl;
+  ps.forEach((p) => {
+    const el = box.querySelector(`[data-k="${CSS.escape(p.key)}"]`);
+    if (!el) return;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const r = box.getBoundingClientRect(), sx = e.clientX, sy = e.clientY, x0 = parseFloat(el.style.left), y0 = parseFloat(el.style.top);
+      const pts = /* @__PURE__ */ new Map([[e.pointerId, { x: sx, y: sy }]]);
+      let moved = false, pinch = null, done = false;
+      const scroller = box.closest(".jr-scroll");
+      if (scroller) scroller.style.touchAction = "none";
+      const startPinch = () => {
+        const [a, b] = [...pts.values()];
+        pinch = { d0: Math.hypot(b.x - a.x, b.y - a.y) || 1, a0: angOf(a.x, a.y, b.x, b.y), q0: shape(p) };
+        el.style.left = x0 + "%";
+        el.style.top = y0 + "%";
+        el.classList.add("lift");
+        clearHandles(box);
+      };
+      const mv = (ev) => {
+        if (!pts.has(ev.pointerId)) return;
+        pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (pinch) {
+          const [a, b] = [...pts.values()], k = Math.hypot(b.x - a.x, b.y - a.y) / pinch.d0, q = { ...pinch.q0 };
+          q.r = SNAP(rot180(pinch.q0.r + angOf(a.x, a.y, b.x, b.y) - pinch.a0));
+          if (p.t === "tape") q.w = Math.round(clamp(pinch.q0.w * k, 40, 240));
+          else if (free(p)) q.s = +clamp(pinch.q0.s * k, 0.5, 2.4).toFixed(2);
+          pinch.q = q;
+          looks(el, q);
+          return;
+        }
+        if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+        if (!moved) {
+          moved = true;
+          el.classList.add("lift");
+          clearHandles(box);
+        }
+        el.style.left = clamp(x0 + (ev.clientX - sx) / r.width * 100, -6, 94) + "%";
+        el.style.top = clamp(y0 + (ev.clientY - sy) / r.height * 100, -3, 96) + "%";
+      };
+      const down2 = (ev) => {
+        if (done || pts.size !== 1 || ev.pointerType !== "touch" || !free(p)) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        pts.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        startPinch();
+      };
+      const up = (ev) => {
+        if (!pts.has(ev.pointerId)) return;
+        pts.delete(ev.pointerId);
+        if (pts.size) return;
+        done = true;
+        window.removeEventListener("pointermove", mv);
+        window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
+        window.removeEventListener("pointerdown", down2, true);
+        if (scroller) scroller.style.touchAction = "";
+        el.classList.remove("lift");
+        if (pinch) {
+          if (pinch.q) {
+            Object.assign(p, pinch.q);
+            ctl.select(p.key);
+            ctl.set(p, pinch.q);
+          } else ctl.select(p.key);
+          return;
+        }
+        if (moved) {
+          p.x = parseFloat(el.style.left) / 100;
+          p.y = parseFloat(el.style.top) / 100;
+          box.append(el);
+          ctl.move(p);
+          ctl.select(p.key);
+          return;
+        }
+        const now = Date.now();
+        if (el._tap && now - el._tap < 320 && free(p)) {
+          el._tap = 0;
+          const q = { r: 0, s: 1, ...p.t === "tape" ? { w: 96 } : {} };
+          Object.assign(p, q);
+          ctl.select(p.key);
+          ctl.set(p, q);
+          return;
+        }
+        el._tap = now;
+        ctl.select(p.key);
+      };
+      window.addEventListener("pointermove", mv);
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
+      window.addEventListener("pointerdown", down2, true);
+    });
+  });
+}
+const clearHandles = (box) => box.querySelectorAll(".hd").forEach((h) => h.remove());
+function placeHandles(box, k) {
+  clearHandles(box);
+  const p = k && (box._ps || []).find((q2) => q2.key === k), el = p && box.querySelector(`[data-k="${CSS.escape(k)}"]`);
+  if (!p || !el || !free(p)) return;
+  const q = shape(p), w = el.offsetWidth, h = el.offsetHeight, cx = el.offsetLeft + w / 2, cy = el.offsetTop + h / 2;
+  const rad = q.r * Math.PI / 180, rot = (dx, dy) => [cx + dx * Math.cos(rad) - dy * Math.sin(rad), cy + dx * Math.sin(rad) + dy * Math.cos(rad)];
+  const spots = p.t === "tape" ? [["L", ...rot(-(w * q.s) / 2 - 6, 0)], ["R", ...rot(w * q.s / 2 + 6, 0)]] : [["C", ...rot(w * q.s / 2 + 6, -(h * q.s) / 2 - 6)]];
+  spots.forEach(([end, x, y]) => {
+    const hd = document.createElement("span");
+    hd.className = "hd";
+    hd.style.left = x + "px";
+    hd.style.top = y + "px";
+    hd.setAttribute("aria-hidden", "true");
+    box.append(hd);
+    hd.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      try {
+        hd.setPointerCapture(e.pointerId);
+      } catch (_) {
+      }
+      const br = box.getBoundingClientRect(), C = { x: br.left + cx, y: br.top + cy }, q0 = shape(p);
+      const sign = end === "L" ? -1 : 1, half = w * q0.s / 2;
+      const F = { x: C.x - sign * half * Math.cos(rad), y: C.y - sign * half * Math.sin(rad) };
+      const d0 = Math.hypot(e.clientX - C.x, e.clientY - C.y) || 1, a0 = angOf(C.x, C.y, e.clientX, e.clientY);
+      let q2 = null;
+      el.classList.add("lift");
+      const mv = (ev) => {
+        if (p.t === "tape") {
+          const L = clamp(Math.hypot(ev.clientX - F.x, ev.clientY - F.y), 40, 240), A = SNAP(rot180(end === "L" ? angOf(ev.clientX, ev.clientY, F.x, F.y) : angOf(F.x, F.y, ev.clientX, ev.clientY)));
+          const ar = A * Math.PI / 180, mx = F.x + sign * (L / 2) * Math.cos(ar) - br.left, my = F.y + sign * (L / 2) * Math.sin(ar) - br.top;
+          q2 = { r: A, s: q0.s, w: Math.round(L), x: (mx - L / 2) / br.width, y: (my - h / 2) / br.height };
+        } else {
+          q2 = { r: SNAP(rot180(q0.r + angOf(C.x, C.y, ev.clientX, ev.clientY) - a0)), s: +clamp(q0.s * Math.hypot(ev.clientX - C.x, ev.clientY - C.y) / d0, 0.5, 2.4).toFixed(2) };
+        }
+        looks(el, q2);
+        hd.style.left = ev.clientX - br.left + "px";
+        hd.style.top = ev.clientY - br.top + "px";
+      };
+      const up = () => {
+        hd.removeEventListener("pointermove", mv);
+        hd.removeEventListener("pointerup", up);
+        hd.removeEventListener("pointercancel", up);
+        el.classList.remove("lift");
+        if (q2) {
+          Object.assign(p, q2);
+          if (q2.x != null) box._ctl.move(p);
+          box._ctl.set(p, q2);
+        } else placeHandles(box, k);
+      };
+      hd.addEventListener("pointermove", mv);
+      hd.addEventListener("pointerup", up);
+      hd.addEventListener("pointercancel", up);
+    });
+  });
+}
+const markSel = (box, k) => {
+  box.querySelectorAll(".pc").forEach((e) => e.classList.toggle("sel", e.dataset.k === k));
+  placeHandles(box, k);
+};
+const NAME = { note: "这张便签", pola: "这张照片", plan: "这条计划", stk: "这枚贴纸", tape: "这段胶带" };
+const free = (p) => p.t === "stk" || p.t === "tape";
+const nextIn = (arr, v) => arr[(arr.indexOf(v) + 1) % arr.length];
+const rot180 = (r) => {
+  r = ((+r || 0) % 360 + 360) % 360;
+  return r > 180 ? r - 360 : r;
+};
+function selBarHTML(p) {
+  const row = (k, name, min, max, step, v) => `<label class="sl"><span>${name}</span><input type="range" data-sl="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${name}"></label>`;
+  return `<div class="sliders">${row("r", "角度", -180, 180, 1, rot180(p.r))}${p.t === "stk" ? row("s", "大小", 0.5, 2.4, 0.05, p.s || 1) : ""}${p.t === "tape" ? row("w", "长短", 40, 240, 2, p.w || 96) : ""}</div>
+  <div class="selbar"><span>${NAME[p.t]}</span><button type="button" data-a="del">撕掉</button><button type="button" data-a="ok" class="ok">好</button></div>`;
+}
+function bindSliders(bar, box, p, listKey) {
+  const el = box.querySelector(`[data-k="${CSS.escape(p.key)}"]`);
+  bar.querySelectorAll("[data-sl]").forEach((inp) => {
+    const k = inp.dataset.sl;
+    inp.addEventListener("input", () => {
+      const v = +inp.value;
+      p[k] = v;
+      if (!el) return;
+      if (k === "r") el.style.setProperty("--r", v + "deg");
+      else if (k === "s") el.style.setProperty("--s", v);
+      else el.style.width = v + "px";
+      placeHandles(box, p.key);
+    });
+    inp.addEventListener("change", () => {
+      const q = decoList(listKey).find((x) => x.id === p.id);
+      if (q) {
+        q[k] = +inp.value;
+        saveDeco();
+      }
+    });
+  });
+}
+const drawerHTML = (kind) => kind === "stk" ? `<div class="stabs" role="tablist">${STK_PACKS.map(([n], i) => `<button type="button" role="tab" data-stab="${i}"${i === STAB ? ' class="on" aria-selected="true"' : ""}>${n}</button>`).join("")}</div>
+    <div class="drawer dstk">${STK_PACKS[STAB][1].map((k) => `<button type="button" data-add="${k}" aria-label="贴这枚贴纸">${STKALL(k)}</button>`).join("")}</div>` : `<div class="drawer">${TAPE_SET.map((k) => `<button type="button" data-add="${k}" class="tp" aria-label="贴这段胶带"><i style="background:${TAPES[k]}"></i></button>`).join("")}</div>`;
+const turned = (p) => free(p) ? ((p.r || 0) + 15) % 360 : (p.r || 0) + 6 > 18 ? -18 : (p.r || 0) + 6;
+function newDeco(key, t, v, spot) {
+  const it = { id: uid(), t, v, x: clamp(spot.x, 0, 0.9), y: clamp(spot.y, 0, 0.92), r: Math.round(Math.random() * (t === "tape" ? 40 : 24) - (t === "tape" ? 20 : 12)), s: 1 };
+  if (t === "tape") it.w = 96;
+  decoList(key).push(it);
+  saveDeco();
+  return it;
+}
+const face = (x, y) => `<circle cx="${x - 2.6}" cy="${y}" r="1" fill="#3d4a5c"/><circle cx="${x + 2.6}" cy="${y}" r="1" fill="#3d4a5c"/><path d="M${x - 1.8} ${y + 2.2}q1.8 1.6 3.6 0" fill="none" stroke="#3d4a5c" stroke-width=".9" stroke-linecap="round"/><circle cx="${x - 4.6}" cy="${y + 2}" r="1.3" fill="#f1c1ca" opacity=".8"/><circle cx="${x + 4.6}" cy="${y + 2}" r="1.3" fill="#f1c1ca" opacity=".8"/>`;
+Object.assign(EXTRA, {
+  sun: `<svg viewBox="0 0 30 30"><g stroke-linecap="round"><path d="M15 2.5v3.5M15 24v3.5M2.5 15H6M24 15h3.5M6.2 6.2l2.4 2.4M21.4 21.4l2.4 2.4M23.8 6.2l-2.4 2.4M8.6 21.4l-2.4 2.4" stroke="#fff" stroke-width="5"/><path d="M15 2.5v3.5M15 24v3.5M2.5 15H6M24 15h3.5M6.2 6.2l2.4 2.4M21.4 21.4l2.4 2.4M23.8 6.2l-2.4 2.4M8.6 21.4l-2.4 2.4" stroke="#e3a0ae" stroke-width="1.6"/></g><circle cx="15" cy="15" r="8.2" fill="#fff" stroke="#fff" stroke-width="5"/><circle cx="15" cy="15" r="8.2" fill="#f7d3b8" stroke="#e3a0ae" stroke-width="1.2"/>${face(15, 14.5)}</svg>`,
+  cup: two("M7.5 12.5h14v6.5a5.5 5.5 0 0 1-5.5 5.5h-3a5.5 5.5 0 0 1-5.5-5.5Z", "#e3ebf4", "#8ea8c8", `<path d="M21.5 14.5h1.6a2.6 2.6 0 0 1 0 5.2h-1.8" fill="none" stroke="#8ea8c8" stroke-width="1.2"/><path d="M11.5 9.5q-1.4-1.6 0-3.2M15 9.5q-1.4-1.6 0-3.2M18.5 9.5q-1.4-1.6 0-3.2" fill="none" stroke="#a9c0da" stroke-width="1.1" stroke-linecap="round"/>${face(14.5, 17.5)}`),
+  tulip: `<svg viewBox="0 0 30 30"><path d="M15 27V15M15 22q-5-1-6-6 5 0 6 6ZM15 20q5-1 6-6-5 0-6 6Z" stroke="#fff" stroke-width="5" fill="#fff" stroke-linejoin="round"/><path d="M15 27V15" stroke="#9cbf98" stroke-width="1.4"/><path d="M15 22q-5-1-6-6 5 0 6 6ZM15 20q5-1 6-6-5 0-6 6Z" fill="#d3e6c4" stroke="#9cbf98" stroke-width="1"/><path d="M8.5 6q2 3 3.5 2.5L15 4l3 4.5Q19.5 9 21.5 6q.5 9-6.5 9.5Q8 15 8.5 6Z" stroke="#fff" stroke-width="5" fill="#fff" stroke-linejoin="round"/><path d="M8.5 6q2 3 3.5 2.5L15 4l3 4.5Q19.5 9 21.5 6q.5 9-6.5 9.5Q8 15 8.5 6Z" fill="#f5d0dc" stroke="#e3a0ae" stroke-width="1.1" stroke-linejoin="round"/>${face(15, 11)}</svg>`,
+  bubble: `<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="10.5" fill="#fff" stroke="#fff" stroke-width="5"/><circle cx="15" cy="15" r="10.5" fill="#eef3f9" stroke="#a9c0da" stroke-width="1.2"/><path d="M8.5 11.5q1.5-4 5.5-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="24.5" cy="6" r="2.4" fill="#eef3f9" stroke="#a9c0da"/>${face(15, 16)}</svg>`
+});
+const DAY_ART = { "☕": "p-cup", "🌷": "p-tulip", "📌": "p-umbrella", "☾": "p-lamp", "🎂": "p-cake", "✉": "p-journal", "✦": "p-kitten", "♡": "p-bunny", "☀": "p-clock", "🫧": "p-snowman" };
+const DAY_ST = Object.keys(DAY_ART);
+const dayArt = (st) => STKALL(DAY_ART[st] || "p-cup");
+const BLANK = "·";
+const isBody = (n) => n.author === "user" && !n.image_name && n.position_x === 1 && n.position_y === 1;
+const isHead = (n) => n.author === "user" && !n.image_name && !isBody(n);
+const isHis = () => false;
+const hisOf = () => null;
+const headOf = (ds) => dayNotes(ds).find(isHead);
+const bodyOf = (ds) => dayNotes(ds).find(isBody);
+const photoOf = (ds) => dayNotes(ds).find((n) => n.image_name);
+const headText = (n) => n && n.content !== BLANK ? n.content : "";
+const TPLS = [["grid", "歪照片"], ["top", "照片在上"], ["side", "照片在旁"], ["line", "信尾照片"], ["stamp", "邮票"], ["round", "圆窗"], ["film", "胶片"], ["ticket", "日期签"], ["card", "双胶带"]];
+const tplOf = (ds) => metaOf(ds).tpl || DECO["@tpl"] || "grid";
+const leafOf = (ds) => metaOf(ds).leaf || "p-maple";
+const ROW0 = ["p-berry", "p-candy", "p-cookie"];
+const rowOf = (ds) => {
+  const r = metaOf(ds).row;
+  return ROW0.map((k, i) => r && r[i] || k);
+};
+const swapCur = () => J.swap == null ? leafOf(J.ds) : rowOf(J.ds)[J.swap];
+const FONTS = [["hand", "手写", "'Long Cang',cursive"], ["song", "宋体", "'Noto Serif SC',serif"], ["kai", "毛笔", "'Ma Shan Zheng',cursive"], ["wei", "小薇", "'ZCOOL XiaoWei',serif"]];
+const SIZES = [14, 16, 18, 20, 22, 24];
+let JF = { f: "hand", s: 20 };
+try {
+  JF = { ...JF, ...JSON.parse(localStorage.getItem("suishi-font") || "{}") || {} };
+} catch (_) {
+}
+const applyFont = () => {
+  if (!J) return;
+  J.el.style.setProperty("--jf", (FONTS.find((x) => x[0] === JF.f) || FONTS[0])[2]);
+  J.el.style.setProperty("--js", JF.s + "px");
+};
+let J = null;
+function journal(ds) {
+  closeJournal(true);
+  const el = document.createElement("div");
+  el.className = "jr";
+  el.setAttribute("role", "dialog");
+  el.setAttribute("aria-label", md(ds) + "这一页");
+  el.innerHTML = `<div class="jr-top"><button type="button" class="jr-back">‹ 回月历</button><span class="jr-saved" aria-live="polite"></span></div>
+    <div class="jr-scroll"><div class="sheet2 jpage"><span class="holes">${"<i></i>".repeat(9)}</span><div class="jflow"></div><div class="jbox"></div></div><div class="jr-pad"></div></div>
+    <div class="jr-bar"></div><input type="file" accept="image/*" hidden class="jr-file">`;
+  document.body.append(el);
+  J = { ds, el, sel: null, drawer: "", pieces: [], st: "", replace: null };
+  setPaper(paper);
+  applyFont();
+  el.querySelector(".jr-back").onclick = () => closeJournal();
+  el.querySelector(".jr-file").onchange = (e) => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (f) addPhoto(f, J.replace);
+  };
+  el.querySelector(".jr-scroll").addEventListener("pointerdown", (e) => {
+    if (J && J.sel && !e.target.closest(".pc")) jrSelect(null);
+  });
+  jrDraw();
+  requestAnimationFrame(() => el.classList.add("show"));
+}
+function closeJournal(now) {
+  if (!J) return;
+  jrSave();
+  const el = J.el;
+  J = null;
+  if (now) el.remove();
+  else {
+    el.classList.remove("show");
+    setTimeout(() => el.remove(), 280);
+  }
+}
+const savedMark = (t) => {
+  const s = J && J.el.querySelector(".jr-saved");
+  if (s) {
+    s.textContent = t;
+    clearTimeout(savedMark.k);
+    if (t === "存好了") savedMark.k = setTimeout(() => {
+      if (s.isConnected) s.textContent = "";
+    }, 1600);
+  }
+};
+function jflowHTML(ds) {
+  const d = /* @__PURE__ */ new Date(ds + "T00:00"), n = together(ds), sp = special(ds), head = headOf(ds), ph = photoOf(ds), tpl = tplOf(ds);
+  const body = bodyOf(ds), his = hisOf(ds), others = dayNotes(ds).filter((x) => x !== head && x !== ph && x !== body && x !== his), plans = dayEvents(ds), st = J.st || head && head.sticker;
+  const hd = `<header class="jh"><button type="button" class="jst${st ? "" : " empty"}" data-a="dst" aria-label="选今天的贴纸">${st ? dayArt(st) : "<span>贴</span>"}</button>
+    <b class="jd">${ds.slice(8)}</b><span class="jm"><i>${CN_M[+ds.slice(5, 7) - 1]} ${ds.slice(0, 4)}</i><small>星期${WEEK[d.getDay()]} · 农历${esc(lunar(ds) || "—")}${n > 0 ? `<br>在一起第 ${n} 天` : ""}</small></span></header>
+    ${sp.length ? `<div class="ss-tags jtags">${sp.map(tag).join("")}</div>` : ""}
+    <input class="jtt" maxlength="20" placeholder="给今天起个标题（月历上显示这句）" aria-label="今天的标题" value="${esc(headText(head))}">`;
+  const photo = ph ? `<figure class="jph" data-a="photo" role="button" tabindex="0" aria-label="这张照片：换、写一句或撕掉"><img src="${esc(assetUrl(ph.image_name))}" alt="这天的照片"><figcaption class="hw">${ph.content === PHOTO_DEFAULT ? "" : esc(ph.content)}</figcaption></figure>` : `<button type="button" class="jph empty" data-a="addphoto"><span>＋</span>贴一张照片</button>`;
+  const day = +ds.slice(8);
+  const text = `<div class="jtxw">${tpl === "ticket" ? `<span class="jstub" aria-hidden="true"><small>${CN_M[+ds.slice(5, 7) - 1]}</small><b>${ds.slice(8)}</b><small>星期${WEEK[d.getDay()]}</small></span>` : ""}<textarea class="jtx" maxlength="240" rows="5" placeholder="今天……" aria-label="写今天的正文">${esc(headText(body))}</textarea>
+    ${tpl === "grid" ? `<span class="jrow">${rowOf(ds).map((k, i) => k === "none" ? "" : `<button type="button" data-row="${i}" aria-label="换掉这枚小贴纸">${STKALL(k)}</button>`).join("")}</span>` : ""}<small class="jcount"></small></div>`;
+  const pm = tpl === "stamp" ? `<span class="jpm" aria-hidden="true"><b>${+ds.slice(5, 7)}.${day}</b><small>岁时记</small></span>` : "";
+  const hisPart = "";
+  const meal = "";
+  const more = plans.length || others.length || meal ? `<div class="jmore">${meal}${plans.map((e) => `<button type="button" class="jplan" data-ev="${esc(e.id)}"><b>${e.precision === "day" ? "全天" : hm(e.starts_at)}</b><span>${esc(e.title)}</span><small>${who(e.author)}</small></button>`).join("")}
+    ${others.map((x) => `<button type="button" class="jslip${x.author !== "user" ? " his" : ""}" data-nt="${esc(x.id)}"><i>${esc(x.sticker)}</i><span class="hw">${esc(x.content)}</span><small>${who(x.author)}</small></button>`).join("")}</div>` : "";
+  return `<div class="jt t-${tpl}${his ? " has-his" : ""}">${hd}<div class="jbody">${photo}${pm}${tpl === "grid" && leafOf(ds) !== "none" ? `<button type="button" class="jdeco" data-a="leaf" aria-label="换掉这枚贴纸">${STKALL(leafOf(ds))}</button>` : ""}${text}</div>${hisPart}${more}</div>`;
+}
+function jrDraw() {
+  if (!J) return;
+  const { ds, el } = J, flow = el.querySelector(".jflow");
+  const keep = [".jtx", ".jtt"].map((q) => {
+    const o = el.querySelector(q);
+    return o && { q, v: o.value, f: document.activeElement === o, s: o.selectionStart };
+  });
+  flow.innerHTML = jflowHTML(ds);
+  const ta = flow.querySelector(".jtx"), tt = flow.querySelector(".jtt");
+  keep.forEach((k) => {
+    if (!k) return;
+    const n = flow.querySelector(k.q);
+    if (k.v !== n.value) n.value = k.v;
+    if (k.f) {
+      n.focus();
+      try {
+        n.setSelectionRange(k.s, k.s);
+      } catch (_) {
+      }
+    }
+  });
+  tt.addEventListener("input", () => {
+    clearTimeout(J.timer);
+    savedMark("");
+    J.timer = setTimeout(jrSave, 900);
+  });
+  tt.addEventListener("blur", () => jrSave());
+  tt.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      ta.focus();
+    }
+  });
+  const fit = () => {
+    ta.style.height = "auto";
+    ta.style.height = Math.max(ta.scrollHeight, 120) + "px";
+    const c = flow.querySelector(".jcount");
+    c.textContent = ta.value.length > 180 ? `${ta.value.length}/240` : "";
+  };
+  ta.addEventListener("input", () => {
+    fit();
+    clearTimeout(J.timer);
+    savedMark("");
+    J.timer = setTimeout(jrSave, 900);
+  });
+  ta.addEventListener("blur", () => jrSave());
+  requestAnimationFrame(fit);
+  const leaf = flow.querySelector('[data-a="leaf"]');
+  if (leaf) leaf.onclick = () => {
+    jrSelect(null);
+    J.drawer = J.drawer === "leaf" && J.swap == null ? "" : "leaf";
+    J.swap = null;
+    jrBar();
+  };
+  flow.querySelectorAll("[data-row]").forEach((b) => b.onclick = () => {
+    jrSelect(null);
+    const i = +b.dataset.row;
+    J.drawer = J.drawer === "leaf" && J.swap === i ? "" : "leaf";
+    J.swap = i;
+    jrBar();
+  });
+  flow.querySelector('[data-a="dst"]').onclick = () => {
+    jrSelect(null);
+    J.drawer = J.drawer === "dst" ? "" : "dst";
+    jrBar();
+  };
+  const add2 = flow.querySelector('[data-a="addphoto"]');
+  if (add2) add2.onclick = () => {
+    J.replace = null;
+    el.querySelector(".jr-file").click();
+  };
+  const ph = flow.querySelector('[data-a="photo"]');
+  if (ph) ph.onclick = () => photoSheet(photoOf(ds));
+  flow.querySelectorAll("[data-ev]").forEach((b) => b.onclick = () => confirmDel(ds, "events/" + b.dataset.ev));
+  flow.querySelectorAll("[data-nt]").forEach((b) => b.onclick = () => slipSheet(ds, dayNotes(ds).find((x) => x.id === b.dataset.nt)));
+  const box = el.querySelector(".jbox"), ps = decoList("d:" + ds).map((d) => ({ ...d, key: "d:" + d.id, inner: d.t === "stk" ? STKALL(d.v) : "" }));
+  box.innerHTML = ps.map(pieceHTML).join("");
+  J.pieces = ps;
+  if (J.sel && !ps.some((p) => p.key === J.sel)) J.sel = null;
+  bindPieces(box, ps, { move: jrMove, select: jrSelect, set: jrSet });
+  markSel(box, J.sel);
+  jrBar();
+}
+async function jrSave(me = J) {
+  if (!me) return;
+  clearTimeout(me.timer);
+  const ta = me.el.querySelector(".jtx"), tt = me.el.querySelector(".jtt");
+  if (!ta || !tt) return;
+  if (me.saving) {
+    me.again = true;
+    return;
+  }
+  const ds = me.ds, t = tt.value.trim(), b = ta.value.trim(), st = me.st;
+  let head = headOf(ds);
+  const body = bodyOf(ds);
+  const headDirty = t !== headText(head) || st && (!head || st !== head.sticker) || !head && b;
+  const bodyDirty = b !== headText(body);
+  if (!headDirty && !bodyDirty) return;
+  me.saving = true;
+  if (J === me) savedMark("在存…");
+  try {
+    if (headDirty) {
+      if (head) await send("PATCH", "/notes/" + encodeURIComponent(head.id), { content: t || BLANK, ...st ? { sticker: st } : {} });
+      else if (t || st || b) await send("POST", "/notes", { day: ds, content: t || BLANK, sticker: st || "☕", position_x: 0, position_y: 0 });
+    }
+    if (bodyDirty) {
+      if (body && b) await send("PATCH", "/notes/" + encodeURIComponent(body.id), { content: b });
+      else if (body) await send("DELETE", "/notes/" + encodeURIComponent(body.id));
+      else if (b) await send("POST", "/notes", { day: ds, content: b, sticker: "✉", position_x: 1, position_y: 1 });
+    }
+    await loadMonth(ds.slice(0, 7), true);
+    render();
+    if (J === me) savedMark("存好了");
+  } catch (e) {
+    if (J === me) savedMark("没存上");
+    toast(e.message || "没存上，再试一次");
+  }
+  me.saving = false;
+  if (me.again) {
+    me.again = false;
+    jrSave(me);
+  }
+}
+function jrSelect(k) {
+  if (!J) return;
+  J.sel = k;
+  if (k) J.drawer = J.drawer === "stk" || J.drawer === "tape" ? J.drawer : "";
+  markSel(J.el.querySelector(".jbox"), k);
+  jrBar();
+}
+function jrMove(p) {
+  const L = decoList("d:" + J.ds), i = L.findIndex((q) => q.id === p.id);
+  if (i >= 0) {
+    const q = L.splice(i, 1)[0];
+    q.x = clamp(p.x, -0.04, 0.94);
+    q.y = clamp(p.y, -0.02, 0.97);
+    L.push(q);
+    saveDeco();
+  }
+}
+function jrSet(p, patch) {
+  Object.assign(decoList("d:" + J.ds).find((q) => q.id === p.id) || {}, patch);
+  saveDeco();
+  jrDraw();
+}
+function jrSpot() {
+  const sc = J.el.querySelector(".jr-scroll").getBoundingClientRect(), r = J.el.querySelector(".jbox").getBoundingClientRect();
+  return { x: 0.1 + Math.random() * 0.6, y: clamp((sc.top + sc.height * (0.25 + Math.random() * 0.3) - r.top) / r.height, 0.02, 0.92) };
+}
+const thumb = (k) => `<i class="th th-${k}"><b></b><em></em><s></s></i>`;
+function drawerFor(k) {
+  if (k === "stk" || k === "tape") return drawerHTML(k);
+  if (k === "leaf") return `<div class="stabs" role="tablist">${STK_PACKS.map(([n], i) => `<button type="button" role="tab" data-stab="${i}"${i === STAB ? ' class="on" aria-selected="true"' : ""}>${n}</button>`).join("")}</div>
+    <div class="drawer dstk"><button type="button" data-leaf="none" class="leaf-none" aria-label="不要这枚贴纸">不要</button>${STK_PACKS[STAB][1].map((k2) => `<button type="button" data-leaf="${k2}" aria-label="换成这枚"${swapCur() === k2 ? ' class="on"' : ""}>${STKALL(k2)}</button>`).join("")}</div>`;
+  if (k === "dst") return `<div class="drawer dday"><small>今天的贴纸</small>${DAY_ST.map((s) => `<button type="button" data-dst="${s}" aria-label="用这枚当今天的贴纸"${(J.st || headOf(J.ds)?.sticker) === s ? ' class="on"' : ""}>${dayArt(s)}</button>`).join("")}</div>`;
+  if (k === "tpl") return `<div class="drawer dtpl">${TPLS.map(([t, n]) => `<button type="button" data-tpl="${t}"${tplOf(J.ds) === t ? ' class="on"' : ""}>${thumb(t)}<small>${n}</small></button>`).join("")}</div>`;
+  if (k === "font") return `<div class="drawer dfont"><div class="fs">${SIZES.map((z) => `<button type="button" data-fs="${z}"${JF.s === z ? ' class="on"' : ""}>${z}</button>`).join("")}</div><div class="ff">${FONTS.map(([f, n, fam]) => `<button type="button" data-ff="${f}"${JF.f === f ? ' class="on"' : ""} style="font-family:${fam}">${n}</button>`).join("")}</div></div>`;
+  return "";
+}
+function jrBar() {
+  const bar = J.el.querySelector(".jr-bar"), p = J.sel && J.pieces.find((q) => q.key === J.sel);
+  const on = (k) => J.drawer === k ? ' class="on"' : "";
+  bar.innerHTML = p ? selBarHTML(p) : drawerFor(J.drawer) + `<div class="tools"><button type="button" data-a="tpl"${on("tpl")}>版式</button><button type="button" data-a="font"${on("font")}>Aa</button><button type="button" data-a="stk"${on("stk")}>贴纸</button><button type="button" data-a="tape"${on("tape")}>胶带</button><button type="button" data-a="plan">计划</button></div>`;
+  bar.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === "ok") jrSelect(null);
+    else if (a === "plan") planSheet(J.ds);
+    else if (["tpl", "font", "stk", "tape"].includes(a)) {
+      J.drawer = J.drawer === a ? "" : a;
+      jrBar();
+    } else if (p) {
+      if (a === "rot") jrSet(p, { r: turned(p) });
+      else if (a === "size") jrSet(p, { s: nextIn([0.8, 1, 1.3, 1.7], p.s || 1) });
+      else if (a === "len") jrSet(p, { w: nextIn([64, 96, 132, 170], p.w || 96) });
+      else if (a === "del") {
+        DECO["d:" + J.ds] = decoList("d:" + J.ds).filter((q) => q.id !== p.id);
+        saveDeco();
+        J.sel = null;
+        jrDraw();
+        toast("撕掉了");
+      }
+    }
+  });
+  if (p) bindSliders(bar, J.el.querySelector(".jbox"), p, "d:" + J.ds);
+  bindStab(bar, jrBar);
+  bar.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => {
+    newDeco("d:" + J.ds, J.drawer, b.dataset.add, jrSpot());
+    jrDraw();
+  });
+  bar.querySelectorAll("[data-leaf]").forEach((b) => b.onclick = () => {
+    const m = metaOf(J.ds), v = b.dataset.leaf;
+    if (J.swap == null) m.leaf = v;
+    else {
+      const r = rowOf(J.ds);
+      r[J.swap] = v;
+      m.row = r;
+    }
+    saveDeco();
+    J.drawer = "";
+    jrDraw();
+  });
+  bar.querySelectorAll("[data-dst]").forEach((b) => b.onclick = () => {
+    J.st = b.dataset.dst;
+    J.drawer = "";
+    jrDraw();
+    jrSave();
+  });
+  bar.querySelectorAll("[data-tpl]").forEach((b) => b.onclick = () => {
+    metaOf(J.ds).tpl = b.dataset.tpl;
+    DECO["@tpl"] = b.dataset.tpl;
+    saveDeco();
+    jrDraw();
+  });
+  bar.querySelectorAll("[data-fs]").forEach((b) => b.onclick = () => {
+    JF.s = +b.dataset.fs;
+    keepFont();
+  });
+  bar.querySelectorAll("[data-ff]").forEach((b) => b.onclick = () => {
+    JF.f = b.dataset.ff;
+    keepFont();
+  });
+  bar.querySelectorAll("[data-hf]").forEach((b) => b.onclick = () => {
+    JF.h = b.dataset.hf;
+    keepFont();
+  });
+}
+function keepFont() {
+  try {
+    localStorage.setItem("suishi-font", JSON.stringify(JF));
+  } catch (_) {
+  }
+  applyFont();
+  jrBar();
+  const ta = J.el.querySelector(".jtx");
+  if (ta) {
+    ta.style.height = "auto";
+    ta.style.height = Math.max(ta.scrollHeight, 120) + "px";
+  }
+}
+async function afterWrite(ds, msg) {
+  await loadMonth(ds.slice(0, 7), true);
+  render();
+  jrDraw();
+  if (msg) toast(msg);
+}
+function planSheet(ds) {
+  sheet({
+    title: "记一条计划",
+    body: `<input class="field" data-t maxlength="80" placeholder="要做什么">
+    <div class="ss-row"><input class="field" type="time" aria-label="几点"><span>不填时间就记成全天</span></div>`,
+    saveText: "记下",
+    async onSave(el) {
+      const t = el.querySelector("[data-t]").value.trim(), tm = el.querySelector("input[type=time]").value;
+      if (!t) {
+        toast("先写要做什么");
+        return false;
+      }
+      const body = tm ? { title: t, starts_at: `${ds}T${tm}:00`, precision: "time", event_type: "plan" } : { title: t, starts_at: `${ds}T00:00:00`, ends_at: `${add(ds, 1)}T00:00:00`, precision: "day", event_type: "plan" };
+      try {
+        await send("POST", "/events", body);
+      } catch (e) {
+        toast(e.message || "没记上，再试一次");
+        return false;
+      }
+      await afterWrite(ds, "记下了");
+    }
+  });
+}
+function slipSheet(ds, n) {
+  if (!n) return;
+  sheet({
+    title: n.author === "user" ? "这张便签" : "他写的这张",
+    body: `<div class="ss-seg sticks" data-st>${STICKS.map((s) => `<button type="button" data-v="${s}"${s === n.sticker ? ' class="on"' : ""}>${s}</button>`).join("")}</div>
+    <textarea class="field" rows="3" maxlength="240" style="margin-top:8px">${esc(n.content)}</textarea>
+    <button type="button" class="ss-del" data-del style="margin-top:10px">撕掉这张</button>`,
+    saveText: "改好了",
+    onOpen(el) {
+      el.querySelectorAll("[data-st] button").forEach((b) => b.onclick = () => el.querySelectorAll("[data-st] button").forEach((x) => x.classList.toggle("on", x === b)));
+      el.querySelector("[data-del]").onclick = () => confirmDel(ds, "notes/" + n.id);
+    },
+    async onSave(el) {
+      const t = el.querySelector("textarea").value.trim(), st = el.querySelector("[data-st] .on")?.dataset.v;
+      if (!t) {
+        toast("先写一句");
+        return false;
+      }
+      try {
+        await send("PATCH", "/notes/" + encodeURIComponent(n.id), { content: t, ...st ? { sticker: st } : {} });
+      } catch (e) {
+        toast(e.message || "没改成");
+        return false;
+      }
+      await afterWrite(ds, "改好了");
+    }
+  });
+}
+function photoSheet(n) {
+  if (!n || !J) return;
+  const ds = J.ds;
+  sheet({
+    title: "这张照片",
+    body: `<p class="ss-sub">写在照片下面的一句</p><textarea class="field" rows="2" maxlength="240" placeholder="比如：下午的海">${esc(n.content === PHOTO_DEFAULT ? "" : n.content)}</textarea>
+    <div class="ss-row" style="margin-top:10px"><button type="button" class="phbtn" data-swap>换一张</button><button type="button" class="ss-del" data-del>撕掉照片</button></div>`,
+    saveText: "好",
+    onOpen(el) {
+      el.querySelector("[data-swap]").onclick = () => {
+        closeSheet();
+        J.replace = n.id;
+        J.el.querySelector(".jr-file").click();
+      };
+      el.querySelector("[data-del]").onclick = () => confirmDel(ds, "notes/" + n.id);
+    },
+    async onSave(el) {
+      const t = el.querySelector("textarea").value.trim();
+      if ((t || PHOTO_DEFAULT) === n.content) return;
+      try {
+        await send("PATCH", "/notes/" + encodeURIComponent(n.id), { content: t || PHOTO_DEFAULT });
+      } catch (e) {
+        toast(e.message || "没改成");
+        return false;
+      }
+      await afterWrite(ds, "写上了");
+    }
+  });
+}
+async function addPhoto(f, replaceId) {
+  if (!J) return;
+  const ds = J.ds;
+  toast("正在贴…");
+  try {
+    const fd = new FormData();
+    fd.append("file", f);
+    const r = await fetch(API + "/assets", { method: "POST", body: fd });
+    if (!r.ok) throw new Error("照片没贴上，换一张试试");
+    const a = await r.json();
+    const old = replaceId && dayNotes(ds).find((x) => x.id === replaceId);
+    await send("POST", "/notes", { day: ds, content: old ? old.content : PHOTO_DEFAULT, sticker: "🫧", image_name: a.asset_id, position_x: 0, position_y: 0 });
+    if (old) await send("DELETE", "/notes/" + encodeURIComponent(old.id)).catch(() => null);
+  } catch (e) {
+    toast(e.message || "照片没贴上，换一张试试");
+    return;
+  }
+  if (J) J.replace = null;
+  await afterWrite(ds, replaceId ? "换好了" : "贴上了，点它能写一句");
+}
+const MD = { on: false, sel: null, drawer: "stk", pieces: [], bar: null };
+function mdDraw() {
+  const box = $("mdeco");
+  if (!box) return;
+  const ps = decoList("m:" + ym).map((d) => ({ ...d, key: "d:" + d.id, inner: d.t === "stk" ? STKALL(d.v) : "" }));
+  MD.pieces = ps;
+  box.innerHTML = ps.map(pieceHTML).join("");
+  if (MD.sel && !ps.some((p) => p.key === MD.sel)) MD.sel = null;
+  bindPieces(box, ps, { move: mdMove, select: mdSelect, set: mdSet });
+  markSel(box, MD.sel);
+  if (MD.on) mdBar();
+}
+function mdSelect(k) {
+  MD.sel = k;
+  markSel($("mdeco"), k);
+  mdBar();
+}
+function mdMove(p) {
+  const L = decoList("m:" + ym), i = L.findIndex((q) => q.id === p.id);
+  if (i >= 0) {
+    const q = L.splice(i, 1)[0];
+    q.x = clamp(p.x, -0.05, 0.95);
+    q.y = clamp(p.y, -0.02, 0.97);
+    L.push(q);
+    saveDeco();
+  }
+}
+function mdSet(p, patch) {
+  Object.assign(decoList("m:" + ym).find((q) => q.id === p.id) || {}, patch);
+  saveDeco();
+  mdDraw();
+}
+function mdSpot() {
+  const r = document.querySelector(".book .sheet2").getBoundingClientRect();
+  return { x: 0.15 + Math.random() * 0.5, y: clamp((innerHeight * 0.4 - r.top) / r.height, 0.02, 0.9) };
+}
+function mdBar() {
+  const bar = MD.bar;
+  if (!bar) return;
+  const p = MD.sel && MD.pieces.find((q) => q.key === MD.sel);
+  bar.innerHTML = p ? selBarHTML(p) : drawerHTML(MD.drawer) + `<div class="tools"><button type="button" data-a="stk"${MD.drawer === "stk" ? ' class="on"' : ""}>贴纸</button><button type="button" data-a="tape"${MD.drawer === "tape" ? ' class="on"' : ""}>胶带</button><button type="button" data-a="done" class="ok">贴好了</button></div>`;
+  bar.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => {
+    const a = b.dataset.a;
+    if (a === "ok") mdSelect(null);
+    else if (a === "done") setDeco(false);
+    else if (a === "stk" || a === "tape") {
+      MD.drawer = a;
+      mdBar();
+    } else if (p) {
+      if (a === "rot") mdSet(p, { r: turned(p) });
+      else if (a === "size") mdSet(p, { s: nextIn([0.8, 1, 1.3, 1.7], p.s || 1) });
+      else if (a === "len") mdSet(p, { w: nextIn([64, 96, 132, 170], p.w || 96) });
+      else if (a === "del") {
+        DECO["m:" + ym] = decoList("m:" + ym).filter((q) => q.id !== p.id);
+        saveDeco();
+        MD.sel = null;
+        mdDraw();
+        toast("撕掉了");
+      }
+    }
+  });
+  if (p) bindSliders(bar, $("mdeco"), p, "m:" + ym);
+  bindStab(bar, mdBar);
+  bar.querySelectorAll("[data-add]").forEach((b) => b.onclick = () => {
+    newDeco("m:" + ym, MD.drawer, b.dataset.add, mdSpot());
+    mdDraw();
+  });
+}
+function setDeco(on) {
+  MD.on = on;
+  MD.sel = null;
+  const sh = document.querySelector(".book .sheet2");
+  sh.classList.toggle("decoing", on);
+  $("deco").classList.toggle("on", on);
+  if (on) {
+    if (view !== "month") document.querySelector('.tabs [data-v="month"]').click();
+    MD.bar = document.createElement("div");
+    MD.bar.className = "jr-bar mbar";
+    document.body.append(MD.bar);
+    mdDraw();
+    toast("按住拖着摆，贴到哪儿都行");
+  } else {
+    MD.bar && MD.bar.remove();
+    MD.bar = null;
+    markSel($("mdeco"), null);
+  }
+}
+$("deco").onclick = () => setDeco(!MD.on);
+document.querySelectorAll(".tabs [data-v]").forEach((b) => b.addEventListener("click", () => {
+  document.querySelector(".book .sheet2").classList.toggle("wk", b.dataset.v === "week");
+  if (b.dataset.v === "week" && MD.on) setDeco(false);
+}));
+</script></body></html>
